@@ -28,41 +28,74 @@ const SITE_DATA = {
     { label: "Projects", href: "#projects" },
     { label: "About", href: "#about" },
     { label: "Education", href: "#education" },
+    { label: "Honors", href: "#honors" },
     { label: "Contact", href: "#contact" }
   ],
 
-  /* ---------- Experience timeline ---------- */
+  /* ---------- Experience ----------
+     category: "work" or "organizational" — controls which vertical timeline
+     an entry appears under. */
   experience: [
     {
+      category: "work",
       year: "Mar 2025 - June 2025",
       company: "Dinas Komunikasi dan Informatika Provinsi Jawa Timur",
       role: "Back-end Developer",
       description: "Maintained and refactored existing web applications using Laravel and PHP."
     },
     {
+      category: "work",
       year: "Mar 2025 - Jul 2025",
       company: "Freelance Graphic Designer",
       role: "Social Media Content Design",
       description: "Designed Instagram post graphics using Canva based on client-provided content."
     },
-    // {
-    //   year: "2023",
-    //   company: "Dinas Komunikasi dan Informatika Provinsi Jawa Timur",
-    //   role: "Back-end Developer",
-    //   description: "Assisted in maintaining and refactoring existing web applications."
-    // }
+    {
+      category: "organizational",
+      year: "June 2023 - July 2024",
+      company: "Dies Natalis Sistem Informasi 2023 UPN Veteran Jawa Timur",
+      role: "Member of Public Relations Division",
+      description: "Managed activity-related data and Contacted lecturers and external parties for event coordination."
+    },
+    {
+      category: "organizational",
+      year: "July 2023 - August 2024",
+      company: "Information System Competition UPN “Veteran” East Java",
+      role: "Member of Public Relations Division",
+      description: "Make a list of needs and budget related to event publication and promotion dan Helping administration in organizing and managing documents."
+    },
+    {
+      category: "organizational",
+      year: "October 2023 - January 2024",
+      company: "Fasilkom Fest 2023 UPN “Veteran” East Java",
+      role: "Member of E-Sport Division",
+      description: "Managed activity-related data and Contacted lecturers and external parties for event coordination."
+    },
+    {
+      category: "organizational",
+      year: "January 2024",
+      company: "SMAGA Campur Fair 2024 ",
+      role: "Member of Public Relations Division",
+      description: "Managed activity-related data and Contacted lecturers and external parties for event coordination."
+    },
+
   ],
 
   /* ---------- Projects ----------
      category: "development" or "design" — controls which grid a card appears in.
-     image: path to a screenshot/mockup. link: where the card should go (case study, repo, etc). */
+     images: array of screenshots/mockups shown as a carousel in the project pop-out.
+             the first one is also used as the grid thumbnail. You can pass just
+             one image — the carousel will simply show a single frame.
+     caption: free text shown next to the carousel in the pop-out. Add your own
+              write-up here (what it is, your role, tools used, outcome, etc). */
   projects: [
     {
       title: "Impromptu Speaking App",
       category: "development",
       type: "Mobile Application - Personal Project",
       year: "2026",
-      image: "assets/dev-projects/impromptu.svg",
+      images: ["assets/dev-projects/impromptu.svg", "assets/dev-projects/1.svg", "assets/dev-projects/2.svg", "assets/dev-projects/3.svg", "assets/dev-projects/4.svg", "assets/dev-projects/5.svg", "assets/dev-projects/6.svg"],
+      caption: "🚀 I design and develop my own interpretation of the experience, not only to make speaking practice more convenient, but also to challenge myself, explore my own design ideas, and strengthen my Flutter development skills. \n\nGitHub Repository: https://github.com/kimberlieekim/impromptu_app",
       link: "#"
     },
     {
@@ -70,7 +103,8 @@ const SITE_DATA = {
       category: "design",
       type: "UI/UX Case Study",
       year: "2023",
-      image: "assets/dev-projects/gopapa.svg",
+      images: ["assets/dev-projects/gopapa.svg"],
+      caption: "On Progress",
       link: "#"
     },
     {
@@ -78,7 +112,8 @@ const SITE_DATA = {
       category: "design",
       type: "UI/UX Case Study",
       year: "2024",
-      image: "assets/dev-projects/reziq.svg",
+      images: ["assets/dev-projects/reziq.svg"],
+      caption: "On Progress",
       link: "#"
     },
     {
@@ -86,7 +121,8 @@ const SITE_DATA = {
       category: "development",
       type: "Mobile Application - Thesis Project",
       year: "2025",
-      image: "assets/dev-projects/gobis.svg",
+      images: ["assets/dev-projects/gobis.svg"],
+      caption: "On Progress",
       link: "#"
     },
     {
@@ -94,7 +130,8 @@ const SITE_DATA = {
       category: "design",
       type: "Graphic Design - Freelance",
       year: "2025",
-      image: "assets/dev-projects/amanbali.svg",
+      images: ["assets/dev-projects/amanbali.svg"],
+      caption: "On Progress",
       link: "#"
     },
     // {
@@ -102,7 +139,8 @@ const SITE_DATA = {
     //   category: "design",
     //   type: "UI/UX Case Study",
     //   year: "2024",
-    //   image: "assets/projects/reziq-2.jpg",
+    //   images: ["assets/projects/reziq-2.jpg", "assets/projects/reziq-3.jpg"],
+    //   caption: "",
     //   link: "#"
     // }
   ],
@@ -142,12 +180,32 @@ const SITE_DATA = {
     gpa: "GPA: 3.77 / 4.00"
   },
 
-  /* ---------- Certificates — image + optional link to the credential ---------- */
-  certificates: [
-    { title: "1st Place Infographic Competition", image: "assets/certs/infographic.png", link: "#" },
-    { title: "2nd Place Poster Competition", image: "assets/certs/poster.png", link: "#" },
-    { title: "Certification of Presenter | SITASI 2024", image: "assets/certs/presenter.jpg", link: "#" },
-    { title: "Certification of Presenter | SITASI 2024", image: "assets/certs/presenter.jpg", link: "#" },
+  /* ---------- Certifications — formal / competency certifications (e.g. BNSP).
+     Add yours here as you earn them; the section will show a friendly empty
+     state until this array has entries. ---------- */
+  certifications: [
+    {
+      title: "Junior Mobile Programmer — BNSP",
+      issuer: "Badan Nasional Sertifikasi Profesi",
+      image: "assets/certs/bnsp.jpg",
+      link: "#"
+    },
+    {
+      title: "English Proficiency Test",
+      issuer: "UPN Veteran East Java",
+      image: "assets/certs/ept.jpg",
+      link: "#"
+    }
+  ],
+
+  /* ---------- Honors & Awards — competition wins, presenter credentials,
+     webinar / seminar participation, and similar recognitions. ---------- */
+  honors: [
+    { title: "1st Place, Infographic Competition", type: "Competition", image: "assets/certs/infographic.png", link: "#" },
+    { title: "2nd Place, Poster Competition", type: "Competition", image: "assets/certs/poster.png", link: "#" },
+    { title: "Presenter, SITASI 2024", type: "Presenter", image: "assets/certs/presenter.jpg", link: "#" },
+    { title: "Finalist UI/UX Design, IT FEST POLNES 2023", type: "Competition", image: "assets/certs/finalis-itcomp.jpg", link: "#" },
+    { title: "Finalist UI/UX Design, Fasilkom Fest 2023", type: "Competition", image: "assets/certs/finalis-ff.png", link: "#" },
   ],
 
   /* ---------- Contact ---------- */

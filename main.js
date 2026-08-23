@@ -82,28 +82,38 @@ function renderHero() {
 }
 
 /* ---------------- Experience ---------------- */
-function renderExperience() {
-  const track = document.getElementById("timeline-track");
-  const cards = document.getElementById("experience-cards");
-  track.innerHTML = "";
-  cards.innerHTML = "";
-
-  SITE_DATA.experience.forEach((item, i) => {
-    track.appendChild(el(`
-      <div class="timeline-node">
-        <span class="timeline-dot"></span>
+function experienceItemMarkup(item, i) {
+  const node = el(`
+    <div class="timeline-item" data-reveal>
+      <div class="timeline-item-marker"><span class="timeline-dot"></span></div>
+      <div class="timeline-item-content">
         <span class="timeline-year">${item.year}</span>
+        <h4 class="exp-company">${item.company}</h4>
+        <p class="exp-role">${item.role}</p>
+        <p class="exp-desc">${item.description}</p>
       </div>
-    `));
+    </div>
+  `);
+  node.style.setProperty("--reveal-delay", `${(i % 5) * 90}ms`);
+  return node;
+}
 
-    cards.appendChild(el(`
-  <div class="experience-card">
-    <h3 class="exp-company">${item.company}</h3>
-    <p class="exp-role">${item.role}</p>
-    <p class="exp-desc">${item.description}</p>
-  </div>
-`));
-  });
+function renderExperienceGroup(containerId, category, emptyText) {
+  const wrap = document.getElementById(containerId);
+  wrap.innerHTML = "";
+  const items = SITE_DATA.experience.filter(e => e.category === category);
+
+  if (items.length === 0) {
+    wrap.appendChild(el(`<p class="text-muted cert-empty">${emptyText}</p>`));
+    return;
+  }
+
+  items.forEach((item, i) => wrap.appendChild(experienceItemMarkup(item, i)));
+}
+
+function renderExperience() {
+  renderExperienceGroup("work-experience-timeline", "work", "No work experience added yet — add one in data.js.");
+  renderExperienceGroup("org-experience-timeline", "organizational", "No organizational experience added yet — add one in data.js.");
 }
 
 /* ---------------- Projects ---------------- */
@@ -117,10 +127,10 @@ function renderProjectGrid(containerId, category) {
     return;
   }
 
-  items.forEach(p => {
+  items.forEach((p, i) => {
     const card = el(`
-      <div class="col-12 col-sm-6 col-lg-4">
-        <a class="project-card" href="${p.link}">
+      <div class="col-12 col-sm-6 col-lg-4" data-reveal>
+        <button type="button" class="project-card">
           <div class="project-thumb">
             <img alt="${p.title}">
           </div>
@@ -134,12 +144,15 @@ function renderProjectGrid(containerId, category) {
               <span class="project-arrow" aria-hidden="true">&rarr;</span>
             </div>
           </div>
-        </a>
+        </button>
       </div>
     `);
+    card.style.setProperty("--reveal-delay", `${(i % 6) * 70}ms`);
     const img = card.querySelector("img");
-    img.src = p.image;
+    const firstImage = (p.images && p.images[0]) || p.image;
+    img.src = firstImage;
     img.onerror = () => onImgError(img, p.title);
+    card.querySelector(".project-card").addEventListener("click", () => openProjectModal(p));
     container.appendChild(card);
   });
 }
@@ -164,19 +177,21 @@ function renderAbout() {
 function renderSkills() {
   const wrap = document.getElementById("skills-groups");
   wrap.innerHTML = "";
-  SITE_DATA.skills.forEach(group => {
-    wrap.appendChild(el(`
-      <div class="skill-group">
+  SITE_DATA.skills.forEach((group, i) => {
+    const node = el(`
+      <div class="skill-group" data-reveal>
         <p class="skill-group-label">${group.group}</p>
         <div class="skill-chips">
-          ${group.items.map(i => `<span class="skill-chip">${i}</span>`).join("")}
+          ${group.items.map(item => `<span class="skill-chip">${item}</span>`).join("")}
         </div>
       </div>
-    `));
+    `);
+    node.style.setProperty("--reveal-delay", `${i * 90}ms`);
+    wrap.appendChild(node);
   });
 }
 
-/* ---------------- Education & Certificates ---------------- */
+/* ---------------- Education ---------------- */
 function renderEducation() {
   const e = SITE_DATA.education;
   const logo = document.getElementById("edu-logo");
@@ -188,70 +203,229 @@ function renderEducation() {
   document.getElementById("edu-gpa").textContent = e.gpa;
 }
 
-function renderCertificates() {
-  const wrap = document.getElementById("cert-grid");
-  wrap.innerHTML = "";
+/* ---------------- Certifications & Honors / Awards ----------------
+   Two independent data sets, sharing the same card markup + a single
+   "view all" modal. `category` ("certification" | "honor") decides
+   which data set feeds a given grid or modal render. */
 
-  SITE_DATA.certificates
-    .slice(0, 3)
-    .forEach(c => {
-
-      const card = el(`
-        <a class="cert-card" href="${c.link}">
-          <img alt="${c.title}">
-          <span class="cert-title">${c.title}</span>
-        </a>
-      `);
-
-      const img = card.querySelector("img");
-      img.src = c.image;
-      img.onerror = () => onImgError(img, c.title);
-
-      wrap.appendChild(card);
-
-    });
+function certCardMarkup(item, i) {
+  const card = el(`
+    <button type="button" class="cert-card">
+      <img alt="${item.title}">
+      ${item.type ? `<span class="cert-type-tag">${item.type}</span>` : ""}
+      <span class="cert-title">${item.title}</span>
+    </button>
+  `);
+  if (typeof i === "number") {
+    card.setAttribute("data-reveal", "");
+    card.style.setProperty("--reveal-delay", `${(i % 6) * 70}ms`);
+  }
+  const img = card.querySelector("img");
+  img.src = item.image;
+  img.onerror = () => onImgError(img, item.title);
+  card.addEventListener("click", () => openCertLightbox(item));
+  return card;
 }
 
-const modalGrid = document.getElementById("cert-modal-grid");
+function certDataFor(category) {
+  return category === "honor" ? SITE_DATA.honors : SITE_DATA.certifications;
+}
 
-SITE_DATA.certificates.forEach(cert => {
+function renderCertGroup(containerId, category, limit) {
+  const wrap = document.getElementById(containerId);
+  wrap.innerHTML = "";
+  const items = certDataFor(category);
 
-    modalGrid.innerHTML += `
-        <a class="cert-card" href="${cert.link}" target="_blank">
-            <img src="${cert.image}">
-            <span class="cert-title">${cert.title}</span>
-        </a>
-    `;
+  if (items.length === 0) {
+    const emptyText = category === "honor"
+      ? "No honors or awards added yet — add one in data.js."
+      : "No certifications added yet — add your BNSP or other competency certificates in data.js.";
+    wrap.appendChild(el(`<p class="text-muted cert-empty">${emptyText}</p>`));
+    return;
+  }
 
-});
+  items.slice(0, limit).forEach((item, i) => wrap.appendChild(certCardMarkup(item, i)));
+}
 
-const modal = document.getElementById("cert-modal");
+function openCertModal(category) {
+  const modal = document.getElementById("cert-modal");
+  const title = document.getElementById("cert-modal-title");
+  const grid = document.getElementById("cert-modal-grid");
+  const items = certDataFor(category);
 
-document
-.getElementById("open-cert-modal")
-.addEventListener("click",()=>{
+  title.textContent = category === "honor" ? "All Honors & Awards" : "All Certifications";
+  grid.innerHTML = "";
 
-    modal.classList.add("show");
+  if (items.length === 0) {
+    grid.appendChild(el(`<p class="text-muted cert-empty">Nothing here yet.</p>`));
+  } else {
+    items.forEach(item => grid.appendChild(certCardMarkup(item)));
+  }
 
-});
+  modal.classList.add("show");
+}
 
-document
-.getElementById("close-cert-modal")
-.addEventListener("click",()=>{
+/* ---------------- Certificate / honor image lightbox ---------------- */
+function openCertLightbox(item) {
+  const lightbox = document.getElementById("cert-lightbox");
+  const img = document.getElementById("cert-lightbox-img");
+  const caption = document.getElementById("cert-lightbox-caption");
+  const link = document.getElementById("cert-lightbox-link");
 
-    modal.classList.remove("show");
+  img.src = item.image;
+  img.alt = item.title;
+  img.onerror = () => onImgError(img, item.title);
+  caption.textContent = item.title;
 
-});
+  if (item.link && item.link !== "#") {
+    link.href = item.link;
+    link.style.display = "inline-flex";
+  } else {
+    link.style.display = "none";
+  }
 
-modal.addEventListener("click",(e)=>{
+  lightbox.classList.add("show");
+}
 
-    if(e.target===modal){
+function wireCertLightbox() {
+  const lightbox = document.getElementById("cert-lightbox");
+  document.getElementById("close-cert-lightbox").addEventListener("click", () => {
+    lightbox.classList.remove("show");
+  });
+  lightbox.addEventListener("click", (e) => {
+    if (e.target === lightbox) lightbox.classList.remove("show");
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") lightbox.classList.remove("show");
+  });
+}
 
-        modal.classList.remove("show");
+/* ---------------- Project pop-out: carousel + caption ---------------- */
+let projectCarouselState = { images: [], index: 0 };
 
+function renderCarouselFrame() {
+  const img = document.getElementById("project-carousel-img");
+  const dotsWrap = document.getElementById("carousel-dots");
+  const { images, index } = projectCarouselState;
+
+  img.style.opacity = "0";
+  window.setTimeout(() => {
+    img.src = images[index];
+    img.onerror = () => onImgError(img, "Project image");
+    img.onload = () => { img.style.opacity = "1"; };
+  }, 120);
+
+  dotsWrap.innerHTML = "";
+  if (images.length > 1) {
+    images.forEach((_, i) => {
+      const dot = el(`<button type="button" class="carousel-dot${i === index ? " active" : ""}" aria-label="Image ${i + 1}"></button>`);
+      dot.addEventListener("click", () => {
+        projectCarouselState.index = i;
+        renderCarouselFrame();
+      });
+      dotsWrap.appendChild(dot);
+    });
+  }
+
+  const multi = images.length > 1;
+  document.getElementById("carousel-prev").style.display = multi ? "flex" : "none";
+  document.getElementById("carousel-next").style.display = multi ? "flex" : "none";
+  document.querySelector(".carousel-viewport").classList.toggle("is-swipeable", multi);
+}
+
+function openProjectModal(project) {
+  const modal = document.getElementById("project-modal");
+  const images = (project.images && project.images.length ? project.images : [project.image]).filter(Boolean);
+  projectCarouselState = { images, index: 0 };
+  renderCarouselFrame();
+
+  document.getElementById("project-modal-type").textContent = project.type || "";
+  document.getElementById("project-modal-title").textContent = project.title;
+  document.getElementById("project-modal-year").textContent = project.year || "";
+
+  const captionEl = document.getElementById("project-modal-caption");
+  if (project.caption && project.caption.trim()) {
+    captionEl.textContent = project.caption;
+    captionEl.classList.remove("is-placeholder");
+  } else {
+    captionEl.textContent = "Add a description for this project in data.js (the \"caption\" field) — what it is, your role, tools used, and the outcome.";
+    captionEl.classList.add("is-placeholder");
+  }
+
+  modal.classList.add("show");
+}
+
+function wireProjectModal() {
+  const modal = document.getElementById("project-modal");
+  const viewport = document.querySelector(".carousel-viewport");
+
+  document.getElementById("carousel-prev").addEventListener("click", () => {
+    const { images, index } = projectCarouselState;
+    projectCarouselState.index = (index - 1 + images.length) % images.length;
+    renderCarouselFrame();
+  });
+
+  document.getElementById("carousel-next").addEventListener("click", () => {
+    const { images, index } = projectCarouselState;
+    projectCarouselState.index = (index + 1) % images.length;
+    renderCarouselFrame();
+  });
+
+  // Swipe / drag support (touch and mouse) for the carousel image.
+  let dragStartX = null;
+  viewport.addEventListener("pointerdown", (e) => {
+    if (projectCarouselState.images.length < 2) return;
+    dragStartX = e.clientX;
+  });
+  viewport.addEventListener("pointerup", (e) => {
+    if (dragStartX === null) return;
+    const delta = e.clientX - dragStartX;
+    dragStartX = null;
+    if (Math.abs(delta) < 40) return; // treat as a tap, not a swipe
+    if (delta < 0) {
+      document.getElementById("carousel-next").click();
+    } else {
+      document.getElementById("carousel-prev").click();
     }
+  });
+  viewport.addEventListener("pointercancel", () => { dragStartX = null; });
+  viewport.addEventListener("pointerleave", () => { dragStartX = null; });
 
-});
+  document.getElementById("close-project-modal").addEventListener("click", () => {
+    modal.classList.remove("show");
+  });
+
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) modal.classList.remove("show");
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (!modal.classList.contains("show")) return;
+    if (e.key === "Escape") modal.classList.remove("show");
+    if (e.key === "ArrowLeft") document.getElementById("carousel-prev").click();
+    if (e.key === "ArrowRight") document.getElementById("carousel-next").click();
+  });
+}
+
+function wireCertModal() {
+  const modal = document.getElementById("cert-modal");
+
+  document.querySelectorAll("[data-open-modal]").forEach(btn => {
+    btn.addEventListener("click", () => openCertModal(btn.dataset.category));
+  });
+
+  document.getElementById("close-cert-modal").addEventListener("click", () => {
+    modal.classList.remove("show");
+  });
+
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) modal.classList.remove("show");
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") modal.classList.remove("show");
+  });
+}
 
 /* ---------------- Contact ---------------- */
 function renderContact() {
@@ -326,6 +500,70 @@ function wireScrollSpy() {
   sections.forEach(s => observer.observe(s));
 }
 
+/* ---------------- Scroll-reveal: gentle fade/rise for cards & sections ---------------- */
+function wireScrollReveal() {
+  const targets = document.querySelectorAll("[data-reveal]");
+  if (!targets.length) return;
+
+  const observer = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15, rootMargin: "0px 0px -60px 0px" });
+
+  targets.forEach(t => observer.observe(t));
+}
+
+/* ---------------- Scroll progress bar ---------------- */
+function wireScrollProgress() {
+  const bar = document.getElementById("scroll-progress");
+  if (!bar) return;
+  const update = () => {
+    const scrollable = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    const pct = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+    bar.style.width = pct + "%";
+  };
+  window.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update);
+  update();
+}
+
+/* ---------------- Hero cursor spotlight (desktop only) ---------------- */
+function wireHeroSpotlight() {
+  if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  const hero = document.querySelector(".hero");
+  if (!hero) return;
+  hero.addEventListener("pointermove", (e) => {
+    const rect = hero.getBoundingClientRect();
+    hero.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+    hero.style.setProperty("--my", `${e.clientY - rect.top}px`);
+  });
+}
+
+/* ---------------- Subtle 3D tilt on project & cert cards (desktop only) ---------------- */
+function wireCardTilt() {
+  if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+
+  document.querySelectorAll(".project-card, .cert-card").forEach(card => {
+    card.addEventListener("pointermove", (e) => {
+      const rect = card.getBoundingClientRect();
+      const relX = (e.clientX - rect.left) / rect.width;
+      const relY = (e.clientY - rect.top) / rect.height;
+      const rotateY = (relX - 0.5) * 10;
+      const rotateX = (relY - 0.5) * -10;
+      card.style.transition = "transform 0.05s linear";
+      card.style.transform = `perspective(700px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+    });
+    card.addEventListener("pointerleave", () => {
+      card.style.transition = "transform 0.4s ease";
+      card.style.transform = "";
+    });
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   renderNav();
   renderHero();
@@ -335,9 +573,17 @@ document.addEventListener("DOMContentLoaded", () => {
   renderAbout();
   renderSkills();
   renderEducation();
-  renderCertificates();
+  renderCertGroup("certifications-grid", "certification", 3);
+  renderCertGroup("honors-grid", "honor", 4);
   renderContact();
   renderFooter();
   wireMobileNav();
   wireScrollSpy();
+  wireCertModal();
+  wireCertLightbox();
+  wireProjectModal();
+  wireScrollReveal();
+  wireScrollProgress();
+  wireHeroSpotlight();
+  wireCardTilt();
 });

@@ -23,6 +23,9 @@
 
 <body>
 
+  <!-- ================= SCROLL PROGRESS BAR ================= -->
+  <div class="scroll-progress" id="scroll-progress"></div>
+
   <!-- ================= NAVBAR ================= -->
   <header class="site-nav">
     <div class="section-inner">
@@ -45,7 +48,7 @@
       <img id="hero-watermark" src="" alt="">
     </div>
     <div class="section-inner hero-inner">
-      <div class="hero-copy">
+      <div class="hero-copy" data-reveal>
         <p class="hero-greeting" id="hero-greeting"></p>
         <h1 class="hero-name" id="hero-name"></h1>
         <p class="hero-role" id="hero-role"></p>
@@ -54,15 +57,7 @@
           <a class="btn-outline" id="hero-secondary-btn" href="#"></a>
         </div>
       </div>
-      <!-- <div class="hero-photo-wrap">
-      <div class="hero-photo-frame"> -->
-      <!-- <div class="hero-photo-clip"> -->
       <img id="hero-photo" src="" alt="">
-      <!-- </div> -->
-      <!-- </div>
-      <span class="hero-diamond top"></span>
-      <span class="hero-diamond bottom"></span>
-    </div> -->
     </div>
   </section>
 
@@ -71,9 +66,18 @@
     <div class="section-inner">
       <span class="eyebrow">Experience</span>
       <h2 class="section-heading">My Experience</h2>
+      <p class="subsection-note">Where I've worked and what I built while I was there.</p>
       <hr class="heading-rule">
-      <div class="timeline-track" id="timeline-track"></div>
-      <div class="row" id="experience-cards"></div>
+
+      <div class="experience-group">
+        <h3 class="experience-group-title">Work Experience</h3>
+        <div class="vertical-timeline" id="work-experience-timeline"></div>
+      </div>
+
+      <div class="experience-group">
+        <h3 class="experience-group-title">Organizational Experience</h3>
+        <div class="vertical-timeline" id="org-experience-timeline"></div>
+      </div>
     </div>
   </section>
 
@@ -84,8 +88,8 @@
         <div>
           <span class="eyebrow">Projects</span>
           <h2 class="section-heading">Development Projects</h2>
+          <p class="subsection-note">Apps and tools I've built end-to-end.</p>
         </div>
-        <a class="view-all-link" href="#projects">View All Projects &rarr;</a>
       </div>
       <hr class="heading-rule">
       <div class="row project-grid-row" id="dev-projects-grid"></div>
@@ -99,8 +103,8 @@
         <div>
           <span class="eyebrow">Projects</span>
           <h2 class="section-heading">Design Projects</h2>
+          <p class="subsection-note">UI/UX case studies and visual design work.</p>
         </div>
-        <a class="view-all-link" href="#projects">View All Projects &rarr;</a>
       </div>
       <hr class="heading-rule">
       <div class="row project-grid-row" id="design-projects-grid"></div>
@@ -114,14 +118,11 @@
         <div class="col-12 col-lg-6">
           <span class="eyebrow">About Me</span>
           <h2 class="section-heading">About Me</h2>
+          <p class="subsection-note">A little more about who I am and what I care about.</p>
           <hr class="heading-rule">
           <div class="row align-items-center g-4">
             <div class="col-12 col-sm-5">
-              <!-- <div class="about-photo-frame">
-              <div class="about-photo-clip"> -->
               <img id="about-photo" src="" alt="">
-              <!-- </div>
-            </div> -->
             </div>
             <div class="col-12 col-sm-7">
               <div class="about-text" id="about-paragraphs"></div>
@@ -140,13 +141,14 @@
     </div>
   </section>
 
-  <!-- ================= EDUCATION & CERTIFICATES ================= -->
+  <!-- ================= EDUCATION ================= -->
   <section class="edu-certs-section" id="education">
     <div class="section-inner">
       <div class="row g-4">
         <div class="col-12 col-lg-5 edu-col">
           <span class="eyebrow">Education</span>
           <h2 class="section-heading">Education</h2>
+          <p class="subsection-note">Where I studied and how it went.</p>
           <hr class="heading-rule">
           <div class="education-card">
             <img class="edu-logo" id="edu-logo" src="" alt="">
@@ -158,47 +160,88 @@
             </div>
           </div>
         </div>
+
         <div class="col-12 col-lg-7">
           <div class="d-flex align-items-center justify-content-between">
             <div>
-              <span class="eyebrow">Certificates</span>
-              <h2 class="section-heading">Certificates</h2>
+              <span class="eyebrow">Certifications</span>
+              <h2 class="section-heading">Certifications</h2>
+              <p class="subsection-note">Formal competency certifications, e.g. BNSP.</p>
             </div>
-
-            <button id="open-cert-modal" class="cert-more-btn">
-              View All →
-            </button>
+            <button class="cert-more-btn" data-open-modal data-category="certification">View All &rarr;</button>
           </div>
           <hr class="heading-rule">
-          <div class="cert-grid" id="cert-grid"></div>
+          <div class="cert-grid" id="certifications-grid"></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ================= CONTACT ================= -->
-  <div class="cert-modal" id="cert-modal">
-
-    <div class="cert-modal-box">
-
-        <div class="cert-modal-header">
-            <h3>All Certificates</h3>
-
-            <button id="close-cert-modal">
-                ✕
-            </button>
+  <!-- ================= HONORS & AWARDS ================= -->
+  <section class="edu-certs-section honors-section" id="honors">
+    <div class="section-inner">
+      <div class="d-flex align-items-center justify-content-between">
+        <div>
+          <span class="eyebrow eyebrow-gold">Honors &amp; Awards</span>
+          <h2 class="section-heading">Honors &amp; Awards</h2>
+          <p class="subsection-note">Competition wins, presenter credentials, and webinar recognitions.</p>
         </div>
-
-        <div class="cert-modal-grid" id="cert-modal-grid"></div>
-
+        <button class="cert-more-btn cert-more-btn-gold" data-open-modal data-category="honor">View All &rarr;</button>
+      </div>
+      <hr class="heading-rule heading-rule-gold">
+      <div class="cert-grid" id="honors-grid"></div>
     </div>
+  </section>
 
-</div>
+  <!-- ================= CERT / HONORS MODAL ================= -->
+  <div class="cert-modal" id="cert-modal">
+    <div class="cert-modal-box">
+      <div class="cert-modal-header">
+        <h3 id="cert-modal-title">All Certificates</h3>
+        <button id="close-cert-modal">✕</button>
+      </div>
+      <div class="cert-modal-grid" id="cert-modal-grid"></div>
+    </div>
+  </div>
 
+  <!-- ================= CERT / HONORS IMAGE LIGHTBOX ================= -->
+  <div class="cert-lightbox" id="cert-lightbox">
+    <button class="cert-lightbox-close" id="close-cert-lightbox" aria-label="Close">✕</button>
+    <figure class="cert-lightbox-figure">
+      <img id="cert-lightbox-img" src="" alt="">
+      <figcaption id="cert-lightbox-caption"></figcaption>
+    </figure>
+    <a id="cert-lightbox-link" class="btn-outline cert-lightbox-link" href="#" target="_blank" rel="noopener">View Credential &rarr;</a>
+  </div>
+
+  <!-- ================= PROJECT POP-OUT ================= -->
+  <div class="project-modal" id="project-modal">
+    <div class="project-modal-box">
+      <button class="project-modal-close" id="close-project-modal" aria-label="Close">✕</button>
+      <div class="project-modal-carousel">
+        <div class="carousel-viewport">
+          <img id="project-carousel-img" src="" alt="">
+          <button class="carousel-nav carousel-prev" id="carousel-prev" aria-label="Previous image">&larr;</button>
+          <button class="carousel-nav carousel-next" id="carousel-next" aria-label="Next image">&rarr;</button>
+        </div>
+        <div class="carousel-dots" id="carousel-dots"></div>
+      </div>
+      <div class="project-modal-info">
+        <p class="project-modal-type" id="project-modal-type"></p>
+        <h3 id="project-modal-title"></h3>
+        <p class="project-modal-year" id="project-modal-year"></p>
+        <hr class="heading-rule">
+        <p class="project-modal-caption" id="project-modal-caption"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= CONTACT ================= -->
   <section class="contact-section" id="contact">
     <div class="section-inner">
       <div class="contact-card">
         <div>
+          <span class="eyebrow">Contact</span>
           <h3 id="contact-heading"></h3>
           <p id="contact-body"></p>
           <a class="btn-maroon" id="contact-cta-btn" href="#"></a>
