@@ -55,6 +55,7 @@
         <div class="hero-buttons">
           <a class="btn-maroon" id="hero-primary-btn" href="#"></a>
           <a class="btn-outline" id="hero-secondary-btn" href="#"></a>
+          <a class="btn-outline" id="hero-tertiary-btn" href="#"></a>
         </div>
       </div>
       <img id="hero-photo" src="" alt="">
@@ -211,7 +212,8 @@
       <img id="cert-lightbox-img" src="" alt="">
       <figcaption id="cert-lightbox-caption"></figcaption>
     </figure>
-    <a id="cert-lightbox-link" class="btn-outline cert-lightbox-link" href="#" target="_blank" rel="noopener">View Credential &rarr;</a>
+    <a id="cert-lightbox-link" class="btn-outline cert-lightbox-link" href="#" target="_blank" rel="noopener">View
+      Credential &rarr;</a>
   </div>
 
   <!-- ================= PROJECT POP-OUT ================= -->
@@ -221,6 +223,12 @@
       <div class="project-modal-carousel">
         <div class="carousel-viewport">
           <img id="project-carousel-img" src="" alt="">
+
+          <video id="project-carousel-video" controls playsinline preload="metadata">
+            <source id="project-carousel-video-source" src="">
+            Your browser does not support the video tag.
+          </video>
+
           <button class="carousel-nav carousel-prev" id="carousel-prev" aria-label="Previous image">&larr;</button>
           <button class="carousel-nav carousel-next" id="carousel-next" aria-label="Next image">&rarr;</button>
         </div>
@@ -232,6 +240,8 @@
         <p class="project-modal-year" id="project-modal-year"></p>
         <hr class="heading-rule">
         <p class="project-modal-caption" id="project-modal-caption"></p>
+        <div class="project-modal-actions" id="project-modal-actions">
+        </div>
       </div>
     </div>
   </div>

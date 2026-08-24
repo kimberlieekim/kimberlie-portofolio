@@ -16,8 +16,9 @@ const SITE_DATA = {
     role: "UI/UX Designer & Mobile Development Enthusiast",
     watermark: "assets/bg2.svg", // big faint background text
     photo: "assets/profil.svg", // replace with your own photo, keep portrait orientation
-    primaryButton: { label: "View Projects", href: "#projects" },
-    secondaryButton: { label: "Contact Me", href: "#contact" },
+    primaryButton: { label: "Contact Me", href: "#contact" },
+    secondaryButton: { label: "View Projects", href: "#projects" },
+    tertiaryButton: { label: "Portfolio", href: "https://bit.ly/KimberliesPortfolio" },
     cvFile: "assets/CV-Kimberlie.pdf" // used by the "Download CV" button in the navbar
   },
 
@@ -94,9 +95,37 @@ const SITE_DATA = {
       category: "development",
       type: "Mobile Application - Personal Project",
       year: "2026",
-      images: ["assets/dev-projects/impromptu.svg", "assets/dev-projects/1.svg", "assets/dev-projects/2.svg", "assets/dev-projects/3.svg", "assets/dev-projects/4.svg", "assets/dev-projects/5.svg", "assets/dev-projects/6.svg"],
-      caption: "🚀 I design and develop my own interpretation of the experience, not only to make speaking practice more convenient, but also to challenge myself, explore my own design ideas, and strengthen my Flutter development skills. \n\nGitHub Repository: https://github.com/kimberlieekim/impromptu_app",
-      link: "#"
+      images: ["assets/dev-projects/impromptu.svg", "assets/dev-projects/1.svg", "assets/dev-projects/2.png", "assets/dev-projects/3.svg", "assets/dev-projects/4.svg", "assets/dev-projects/5.svg", "assets/dev-projects/6.png", "assets/dev-projects/demo.mp4",],
+      caption: `🚀 Inspired by a web experience, built as a mobile app.
+
+Impromptu Speaking App is a personal Flutter project inspired by Baby Steps to the Mic, a web platform for practicing impromptu speaking. I enjoyed the experience but wanted to explore how it could be adapted into a more convenient mobile experience.
+
+I designed and developed my own interpretation of the experience from concept to implementation, using the project as an opportunity to explore mobile UI/UX and strengthen my Flutter development skills.
+
+For this project, I focused on:
+
+✨ Designing the mobile interface in Figma
+📱 Developing the application using Flutter
+🎯 Creating an interactive impromptu speaking experience
+🔄 Translating the concept into a functional mobile application
+
+The project was built as a self-directed challenge while I was working on my thesis, with the goal of completing the first version within two days.
+
+There are still several areas I'd like to improve, including sound consistency, animations, and micro-interactions. These are also opportunities for me to continue exploring how small details can make a mobile experience feel more engaging and polished.
+
+This project represents an important step in combining my interests in UI/UX Design and Flutter development — turning a design idea into something functional and interactive.
+
+Inspired by Baby Steps to the Mic. This project is my personal interpretation of how the experience could feel on mobile.`,
+      links: [
+        {
+          label: "View GitHub",
+          href: "https://github.com/kimberlieekim/impromptu_app"
+        },
+        {
+          label: "Prototype",
+          href: "https://www.figma.com/proto/f8qJVsrYfW6prylmwJRIE6/My-Application?node-id=1001-3&p=f&t=c1RK92DoGfD45O7E-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1001%3A3"
+        }
+      ]
     },
     {
       title: "GOPAPA — Tourism App",
@@ -104,8 +133,19 @@ const SITE_DATA = {
       type: "UI/UX Case Study",
       year: "2023",
       images: ["assets/dev-projects/gopapa.svg"],
-      caption: "On Progress",
-      link: "#"
+      caption: `📱 Padusan Pacet is a popular tourism destination, yet visitors frequently experience inconveniences due to fragmented information and manual ticket purchasing processes.
+      
+      Using the Design Thinking framework, our team conducted user interviews and questionnaires to uncover visitor pain points and identify opportunities to improve the overall tourism experience.
+      
+      The research indicated that visitors needed a centralized platform to seamlessly access destination insights and simplify ticket purchases.
+      
+      In response, GOPAPA was designed as an integrated tourism application that helps visitors discover destinations, view attraction details, navigate locations, and purchase tickets digitally through a single platform.`,
+      links: [
+        {
+          label: "View Prototype",
+          href: "https://www.figma.com/proto/JlpRVZv5XK0tf60YR07K7u/GoPaPa?node-id=42-1329&p=f&t=rYopwrfCKaDQxmld-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=258%3A1170"
+        }
+      ]
     },
     {
       title: "Reziq Laundry & Wetclean",
@@ -113,8 +153,17 @@ const SITE_DATA = {
       type: "UI/UX Case Study",
       year: "2024",
       images: ["assets/dev-projects/reziq.svg"],
-      caption: "On Progress",
-      link: "#"
+      caption: `🧺 Reziq Laundry & Wetclean relied entirely on manual processes via phone calls and WhatsApp, requiring customers to coordinate every detail from sharing pickup locations to tracking their order status.
+      
+      Through owner interviews, our team discovered that customers needed a self-sufficient way to place orders, schedule pickups, complete payments, and monitor laundry status without back-and-forth communication.
+      
+      In response, we designed a mobile application that enables customers to select laundry services, set pickup locations, choose service schedules, complete digital payments, and track order progress through real-time status updates.`,
+      links: [
+        {
+          label: "View Prototype",
+          href: "https://www.figma.com/proto/D06dOYKNQ5QL11wwBFfO6w/Kelompok-5-Laundry?node-id=229-1523&starting-point-node-id=229%3A1523&t=xK9yzLmMgVsE52h1-1"
+        }
+      ]
     },
     {
       title: "GOBIS Suroboyo App",
@@ -122,18 +171,45 @@ const SITE_DATA = {
       type: "Mobile Application - Thesis Project",
       year: "2025",
       images: ["assets/dev-projects/gobis.svg"],
-      caption: "On Progress",
-      link: "#"
+      caption: `💡 The original GOBIS Suroboyo application was developed using Cordova and PHP. As part of my thesis project, I re-engineered the application into a Flutter-based mobile application.
+      
+      The UI/UX design was adapted from an existing GOBIS Suroboyo redesign study published in a previous research project. Based on this design reference, I implemented the redesigned interface and user flows into a functional mobile application using Flutter.
+      
+      I also implemented key features including digital tickets, top-up, nearby bus stops, integrated maps, issue reporting, notifications, and user profiles, with Firebase used for authentication and data management.`,
+      links: [
+        {
+          label: "View GitHub",
+          href: "https://github.com/kimberlieekim/gobis_app"
+        }
+      ]
     },
     {
       title: "Graphic Design - Social Media Post",
       category: "design",
       type: "Graphic Design - Freelance",
       year: "2025",
-      images: ["assets/dev-projects/amanbali.svg"],
-      caption: "On Progress",
+      images: ["assets/des-projects/amanbali.svg", "assets/des-projects/1.svg", "assets/des-projects/2.svg", "assets/des-projects/3.svg", "assets/des-projects/4.svg", "assets/des-projects/5.svg", "assets/des-projects/6.svg", "assets/des-projects/7.svg", "assets/des-projects/8.svg"],
+      caption: "✨ This freelance project involved designing social media content for Aman Bali Visa. I was responsible for transforming the provided content into visually engaging, informative designs while maintaining consistency with the brand's visual identity.",
       link: "#"
     },
+    {
+      title: "Poster Competition - Global Language Club UPN Veteran East Java",
+      category: "design",
+      type: "Competition - Poster Design",
+      year: "2023",
+      images: ["assets/des-projects/poster.svg", "assets/des-projects/poster1.svg"],
+      caption: "🏆 This poster design was created for the Global Language Club UPN Veteran East Java competition. The design aimed to effectively communicate the event's theme and attract participants through a visually compelling layout.",
+      link: "#"
+    },
+    {
+      title: "Infographic Competition - SKV 2024 Universitas Brawijaya",
+      category: "design",
+      type: "Competition - Infographic Design",
+      year: "2024",
+      images: ["assets/des-projects/infographic.svg", "assets/des-projects/infographic1.svg"],
+      caption: "🏆 This infographic design was created for the Global Language Club UPN Veteran East Java competition. The design aimed to effectively communicate the event's theme and attract participants through a visually compelling layout.",
+      link: "#"
+    }
     // {
     //   title: "Reziq Laundry & Wetclean",
     //   category: "design",
@@ -212,20 +288,26 @@ const SITE_DATA = {
   contact: {
     heading: "Let's Work Together!",
     body: "Feel free to reach out if you have any project in mind or just want to say hello.",
+
     ctaButton: {
-      label: "Get in touch", href: "https://mail.google.com/mail/?view=cm&fs=1&to=kimberlieck08@gmail.com"
+      label: "Get in touch",
+      href: "mailto:kimberlieck08@gmail.com"
     },
+
     email: "kimberlieck08@gmail.com",
+
     linkedinLabel: "Kimberlie Cindy Kolopaking",
     linkedinHref: "https://www.linkedin.com/in/kimberlie-cindy-kolopaking-a02445290/",
+
     githubLabel: "kimberlieekim",
     githubHref: "https://github.com/kimberlieekim",
+
     location: "Surabaya, Indonesia"
   },
 
   /* ---------- Footer ---------- */
   footer: {
-    tagline: ["Designing Experiences.", "Building Solutions."],
+    tagline: ["Thank you for visiting my portofolio website!", "Let's connect and collaborate on exciting projects💗"],
     socials: [
       { icon: "linkedin", href: "https://www.linkedin.com/in/kimberlie-cindy-kolopaking-a02445290/" },
       { icon: "github", href: "https://github.com/kimberlieekim" },

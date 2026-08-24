@@ -75,6 +75,13 @@ function renderHero() {
   secondary.href = h.secondaryButton.href;
   secondary.insertAdjacentHTML("beforeend", '<span aria-hidden="true">&rarr;</span>');
 
+  const tertiary = document.getElementById("hero-tertiary-btn");
+  tertiary.textContent = h.tertiaryButton.label + " ";
+  tertiary.href = h.tertiaryButton.href;
+  tertiary.target = "_blank";
+  tertiary.rel = "noopener noreferrer";
+  tertiary.insertAdjacentHTML("beforeend", '<span aria-hidden="true">&rarr;</span>');
+
   const img = document.getElementById("hero-photo");
   img.src = h.photo;
   img.alt = h.name;
@@ -305,32 +312,80 @@ let projectCarouselState = { images: [], index: 0 };
 
 function renderCarouselFrame() {
   const img = document.getElementById("project-carousel-img");
+  const video = document.getElementById("project-carousel-video");
+  const videoSource = document.getElementById("project-carousel-video-source");
   const dotsWrap = document.getElementById("carousel-dots");
+
   const { images, index } = projectCarouselState;
+  const currentMedia = images[index];
 
-  img.style.opacity = "0";
-  window.setTimeout(() => {
-    img.src = images[index];
-    img.onerror = () => onImgError(img, "Project image");
-    img.onload = () => { img.style.opacity = "1"; };
-  }, 120);
+  const isVideo = /\.(mp4|webm|ogg)$/i.test(currentMedia);
 
+  // Reset previous media
+  img.style.display = "none";
+  video.style.display = "none";
+
+  // Pause video whenever carousel changes
+  video.pause();
+  video.currentTime = 0;
+
+  if (isVideo) {
+    // ---------------- VIDEO ----------------
+    video.style.display = "block";
+    videoSource.src = currentMedia;
+    video.load();
+
+  } else {
+    // ---------------- IMAGE ----------------
+    img.style.display = "block";
+    img.style.opacity = "0";
+
+    window.setTimeout(() => {
+      img.src = currentMedia;
+      img.alt = "Project image";
+      img.onerror = () => onImgError(img, "Project image");
+      img.onload = () => {
+        img.style.opacity = "1";
+      };
+    }, 120);
+  }
+
+  // ---------------- CAROUSEL DOTS ----------------
   dotsWrap.innerHTML = "";
+
   if (images.length > 1) {
-    images.forEach((_, i) => {
-      const dot = el(`<button type="button" class="carousel-dot${i === index ? " active" : ""}" aria-label="Image ${i + 1}"></button>`);
+    images.forEach((media, i) => {
+      const mediaIsVideo = /\.(mp4|webm|ogg)$/i.test(media);
+
+      const dot = el(`
+        <button
+          type="button"
+          class="carousel-dot${i === index ? " active" : ""}"
+          aria-label="${mediaIsVideo ? "Video" : "Image"} ${i + 1}">
+        </button>
+      `);
+
       dot.addEventListener("click", () => {
         projectCarouselState.index = i;
         renderCarouselFrame();
       });
+
       dotsWrap.appendChild(dot);
     });
   }
 
+  // ---------------- NAVIGATION ----------------
   const multi = images.length > 1;
-  document.getElementById("carousel-prev").style.display = multi ? "flex" : "none";
-  document.getElementById("carousel-next").style.display = multi ? "flex" : "none";
-  document.querySelector(".carousel-viewport").classList.toggle("is-swipeable", multi);
+
+  document.getElementById("carousel-prev").style.display =
+    multi ? "flex" : "none";
+
+  document.getElementById("carousel-next").style.display =
+    multi ? "flex" : "none";
+
+  document
+    .querySelector(".carousel-viewport")
+    .classList.toggle("is-swipeable", multi);
 }
 
 function openProjectModal(project) {
@@ -351,6 +406,28 @@ function openProjectModal(project) {
     captionEl.textContent = "Add a description for this project in data.js (the \"caption\" field) — what it is, your role, tools used, and the outcome.";
     captionEl.classList.add("is-placeholder");
   }
+
+  const actions = document.getElementById("project-modal-actions");
+
+actions.innerHTML = "";
+
+if (project.links && project.links.length) {
+  project.links.forEach(link => {
+    if (!link.href || link.href === "#") return;
+
+    const button = el(`
+      <a
+        class="btn-outline project-modal-link"
+        href="${link.href}"
+        target="_blank"
+        rel="noopener noreferrer">
+        ${link.label} →
+      </a>
+    `);
+
+    actions.appendChild(button);
+  });
+}
 
   modal.classList.add("show");
 }
@@ -393,10 +470,20 @@ function wireProjectModal() {
 
   document.getElementById("close-project-modal").addEventListener("click", () => {
     modal.classList.remove("show");
+
+    const video = document.getElementById("project-carousel-video");
+    video.pause();
+    video.currentTime = 0;
   });
 
   modal.addEventListener("click", (e) => {
-    if (e.target === modal) modal.classList.remove("show");
+    if (e.target === modal) {
+      modal.classList.remove("show");
+
+      const video = document.getElementById("project-carousel-video");
+      video.pause();
+      video.currentTime = 0;
+    }
   });
 
   document.addEventListener("keydown", (e) => {
@@ -430,38 +517,69 @@ function wireCertModal() {
 /* ---------------- Contact ---------------- */
 function renderContact() {
   const c = SITE_DATA.contact;
+
   document.getElementById("contact-heading").textContent = c.heading;
   document.getElementById("contact-body").textContent = c.body;
 
+  // Contact CTA
   const btn = document.getElementById("contact-cta-btn");
   btn.textContent = c.ctaButton.label + " ";
   btn.href = c.ctaButton.href;
+  btn.target = "_blank";
+  btn.rel = "noopener noreferrer";
   btn.insertAdjacentHTML("beforeend", SOCIAL_ICONS.mail);
 
-  document.getElementById("contact-email").textContent = c.email;
-  document.getElementById("contact-email").parentElement.href = "mailto:" + c.email;
+  // Email
+  const email = document.getElementById("contact-email");
+  email.textContent = c.email;
+  email.closest(".contact-item").href = "mailto:" + c.email;
 
-  document.getElementById("contact-linkedin").textContent = c.linkedinLabel;
-  document.getElementById("contact-linkedin").parentElement.href = c.linkedinHref;
+  // LinkedIn
+  const linkedin = document.getElementById("contact-linkedin");
+  linkedin.textContent = c.linkedinLabel;
+  linkedin.closest(".contact-item").href = c.linkedinHref;
+  linkedin.closest(".contact-item").target = "_blank";
+  linkedin.closest(".contact-item").rel = "noopener noreferrer";
 
-  document.getElementById("contact-github").textContent = c.githubLabel;
-  document.getElementById("contact-github").parentElement.href = c.githubHref;
+  // GitHub
+  const github = document.getElementById("contact-github");
+  github.textContent = c.githubLabel;
+  github.closest(".contact-item").href = c.githubHref;
+  github.closest(".contact-item").target = "_blank";
+  github.closest(".contact-item").rel = "noopener noreferrer";
 
+  // Location
   document.getElementById("contact-location").textContent = c.location;
 }
 
 /* ---------------- Footer ---------------- */
 function renderFooter() {
   const f = SITE_DATA.footer;
-  document.getElementById("footer-tagline").innerHTML = f.tagline.map(l => `${l}`).join("<br>");
-  document.getElementById("footer-nav").innerHTML = SITE_DATA.nav.map(n =>
-    `<li><a href="${n.href}">${n.label}</a></li>`
-  ).join("");
+
+  document.getElementById("footer-tagline").innerHTML =
+    f.tagline.map(l => `${l}`).join("<br>");
+
+  document.getElementById("footer-nav").innerHTML =
+    SITE_DATA.nav.map(n =>
+      `<li><a href="${n.href}">${n.label}</a></li>`
+    ).join("");
+
   const socials = document.getElementById("footer-socials");
   socials.innerHTML = "";
+
   f.socials.forEach(s => {
-    socials.appendChild(el(`<a class="social-icon" href="${s.href}" aria-label="${s.icon}">${SOCIAL_ICONS[s.icon] || ""}</a>`));
+    socials.appendChild(el(`
+      <a
+        class="social-icon"
+        href="${s.href}"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="${s.icon}">
+        ${SOCIAL_ICONS[s.icon] || ""}
+      </a>
+    `));
   });
+
   document.getElementById("footer-copyright").textContent = f.copyright;
 }
 
