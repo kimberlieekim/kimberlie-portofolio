@@ -209,6 +209,15 @@ Inspired by Baby Steps to the Mic. This project is my personal interpretation of
       images: ["assets/des-projects/infographic.svg", "assets/des-projects/infographic1.svg"],
       caption: "🏆 This infographic design was created for the Global Language Club UPN Veteran East Java competition. The design aimed to effectively communicate the event's theme and attract participants through a visually compelling layout.",
       link: "#"
+    },
+    {
+      title: "SIMA (Sistem Informasi Magang) - Dinas Komunikasi dan Informatika Provinsi Jawa Timur",
+      category: "development",
+      type: "Back End Development - Internship Project",
+      year: "2024",
+      images: ["assets/des-projects/diskominfo.svg"],
+      caption: "🔜 Coming Soon",
+      link: "#"
     }
     // {
     //   title: "Reziq Laundry & Wetclean",

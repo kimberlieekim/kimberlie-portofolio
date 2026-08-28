@@ -27,17 +27,17 @@ function onImgError(img, fallbackText) {
     .join("")
     .toUpperCase();
 
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
-    <defs>
-      <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#6e131f"/>
-        <stop offset="1" stop-color="#300006"/>
-      </linearGradient>
-    </defs>
-    <rect width="400" height="400" fill="url(#g)"/>
-    <text x="200" y="212" font-family="Georgia, serif" font-size="120" fill="#ffffff"
-          text-anchor="middle" dominant-baseline="middle">${initials}</text>
-  </svg>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6e131f"/>
+      <stop offset="1" stop-color="#300006"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="450" fill="url(#g)"/>
+  <text x="300" y="225" font-family="Georgia, serif" font-size="120" fill="#ffffff"
+        text-anchor="middle" dominant-baseline="middle">${initials}</text>
+</svg>`;
 
   // Setting src (not replacing the element) means every existing CSS rule for
   // this image — object-fit, aspect-ratio, width/height, border-radius —
@@ -409,13 +409,13 @@ function openProjectModal(project) {
 
   const actions = document.getElementById("project-modal-actions");
 
-actions.innerHTML = "";
+  actions.innerHTML = "";
 
-if (project.links && project.links.length) {
-  project.links.forEach(link => {
-    if (!link.href || link.href === "#") return;
+  if (project.links && project.links.length) {
+    project.links.forEach(link => {
+      if (!link.href || link.href === "#") return;
 
-    const button = el(`
+      const button = el(`
       <a
         class="btn-outline project-modal-link"
         href="${link.href}"
@@ -425,9 +425,9 @@ if (project.links && project.links.length) {
       </a>
     `);
 
-    actions.appendChild(button);
-  });
-}
+      actions.appendChild(button);
+    });
+  }
 
   modal.classList.add("show");
 }
