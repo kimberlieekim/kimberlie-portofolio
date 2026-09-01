@@ -75,7 +75,7 @@ const SITE_DATA = {
     {
       category: "organizational",
       year: "January 2024",
-      company: "SMAGA Campur Fair 2024 ",
+      company: "SMAGA Campus Fair 2024 ",
       role: "Member of Public Relations Division",
       description: "Managed activity-related data and Contacted lecturers and external parties for event coordination."
     },
@@ -222,7 +222,16 @@ Inspired by Baby Steps to the Mic. This project is my personal interpretation of
       year: "2024",
       images: ["assets/dev-projects/sima.svg"],
       caption: "🔜 Coming Soon",
-      link: "#"
+      links: [
+        {
+          label: "View GitHub",
+          href: "https://github.com/Rayhannash/tabler1/tree/kimberlie",
+        },
+        {
+          label: "Certificate",
+          href: "https://drive.google.com/file/d/16txTzGf5yao2dpYj-tJjBwIMD7uLpezx/view?usp=drive_link",
+        }
+      ]
     },
     {
       title: "Point Of Sales (Nama Beauty Skincare) - BNSP (Badan Nasional Sertifikasi Profesi)",
@@ -231,7 +240,12 @@ Inspired by Baby Steps to the Mic. This project is my personal interpretation of
       year: "2024",
       images: ["assets/dev-projects/nama.svg"],
       caption: "🔜 Coming Soon",
-      link: "#"
+      links: [
+        {
+          label: "View GitHub",
+          href: "https://github.com/kimberlieekim/PointOfSales",
+        }
+      ]
     }
     // {
     //   title: "Reziq Laundry & Wetclean",
@@ -262,11 +276,29 @@ Inspired by Baby Steps to the Mic. This project is my personal interpretation of
     },
     {
       group: "Development",
-      items: ["Flutter", "Laravel", "HTML", "CSS", "JavaScript"]
+      items: [
+        "Flutter",
+        "Dart",
+        "Laravel",
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "MySQL",
+        "Firebase"
+      ]
     },
     {
-      group: "Tools",
-      items: ["VS Code", "GitHub", "Postman"]
+      group: "Tools & Analysis",
+      items: [
+        "GitHub",
+        "VS Code",
+        "Android Studio",
+        "StarUML",
+        "Bizagi",
+        "Microsoft Visio",
+        "draw.io",
+        "Microsoft Excel"
+      ]
     }
   ],
 
@@ -300,11 +332,66 @@ Inspired by Baby Steps to the Mic. This project is my personal interpretation of
   /* ---------- Honors & Awards — competition wins, presenter credentials,
      webinar / seminar participation, and similar recognitions. ---------- */
   honors: [
-    { title: "1st Place, Infographic Competition", type: "Competition", image: "assets/certs/infographic.png", link: "#" },
-    { title: "2nd Place, Poster Competition", type: "Competition", image: "assets/certs/poster.png", link: "#" },
-    { title: "Presenter, SITASI 2024", type: "Presenter", image: "assets/certs/presenter.jpg", link: "#" },
-    { title: "Finalist UI/UX Design, IT FEST POLNES 2023", type: "Competition", image: "assets/certs/finalis-itcomp.jpg", link: "#" },
-    { title: "Finalist UI/UX Design, Fasilkom Fest 2023", type: "Competition", image: "assets/certs/finalis-ff.png", link: "#" },
+    {
+      title: "1st Place — Infographic Competition",
+      type: "Competition",
+      image: "assets/certs/infographic.png",
+      link: "#"
+    },
+    {
+      title: "2nd Place — Poster Competition",
+      type: "Competition",
+      image: "assets/certs/poster.png",
+      link: "#"
+    },
+    {
+      title: "Presenter — SITASI 2024",
+      type: "Academic",
+      image: "assets/certs/presenter.jpg",
+      link: "#"
+    },
+    {
+      title: "Finalist — UI/UX Design Competition, IT FEST POLNES 2023",
+      type: "Competition",
+      image: "assets/certs/finalis-itcomp.jpg",
+      link: "#"
+    },
+    {
+      title: "Finalist UI/UX Design, Fasilkom Fest 2023",
+      type: "Competition",
+      image: "assets/certs/finalis-ff.png",
+      link: "#"
+    },
+    {
+      title: "Public Relations Division Member, Dies Natalis UPN Veteran East Java 2023",
+      type: "Organizations",
+      image: "assets/certs/diesnatalis.jpg",
+      link: "#"
+    },
+    {
+      title: "Public Relations Division Member, Information System Competition 2023",
+      type: "Organizations",
+      image: "assets/certs/isc.png",
+      link: "#"
+    },
+    {
+      title: "Sport Division Member, Fasilkom Fest 2023/2024",
+      type: "Organizations",
+      image: "assets/certs/ff.png",
+      link: "#"
+    },
+    {
+      title: "Public Relations Division Member, SMAGA Campus Fair 2024",
+      type: "Organizations",
+      image: "assets/certs/scf.jpg",
+      link: "#"
+    },
+    {
+      title: "Certificate of Participation, Achieve Career Excellent 2023",
+      type: "Webinar",
+      image: "assets/certs/webinar.jpg",
+      link: "#"
+    },
   ],
 
   /* ---------- Contact ---------- */
@@ -330,7 +417,11 @@ Inspired by Baby Steps to the Mic. This project is my personal interpretation of
 
   /* ---------- Footer ---------- */
   footer: {
-    tagline: ["Thank you for visiting my portofolio website!", "Let's connect and collaborate on exciting projects💗"],
+    tagline: [
+      "Thank you for visiting my portfolio website!💗",
+      "Let's connect and collaborate on exciting projects!",
+      "This Portfolio is a work in progress — more to come!🛠️"
+    ],
     socials: [
       { icon: "linkedin", href: "https://www.linkedin.com/in/kimberlie-cindy-kolopaking-a02445290/" },
       { icon: "github", href: "https://github.com/kimberlieekim" },
