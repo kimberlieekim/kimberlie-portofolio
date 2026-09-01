@@ -208,14 +208,28 @@ Inspired by Baby Steps to the Mic. This project is my personal interpretation of
       year: "2024",
       images: ["assets/des-projects/infographic.svg", "assets/des-projects/infographic1.svg"],
       caption: "🏆 This infographic design was created for the Global Language Club UPN Veteran East Java competition. The design aimed to effectively communicate the event's theme and attract participants through a visually compelling layout.",
-      link: "#"
+      links: [
+        {
+          label: "View on Instagram",
+          href: "https://www.instagram.com/p/DBVUMQJP_Sq/?utm_source=ig_web_copy_link&igsi=MzRlODBiNWFlZA=="
+        }
+      ]
     },
     {
       title: "SIMA (Sistem Informasi Magang) - Dinas Komunikasi dan Informatika Provinsi Jawa Timur",
       category: "development",
       type: "Back End Development - Internship Project",
       year: "2024",
-      images: ["assets/des-projects/diskominfo.svg"],
+      images: ["assets/dev-projects/sima.svg"],
+      caption: "🔜 Coming Soon",
+      link: "#"
+    },
+    {
+      title: "Point Of Sales (Nama Beauty Skincare) - BNSP (Badan Nasional Sertifikasi Profesi)",
+      category: "development",
+      type: "Certification of BNSP - Junior Web Programmer",
+      year: "2024",
+      images: ["assets/dev-projects/nama.svg"],
       caption: "🔜 Coming Soon",
       link: "#"
     }
@@ -270,7 +284,7 @@ Inspired by Baby Steps to the Mic. This project is my personal interpretation of
      state until this array has entries. ---------- */
   certifications: [
     {
-      title: "Junior Mobile Programmer — BNSP",
+      title: "Junior Web Programmer — BNSP",
       issuer: "Badan Nasional Sertifikasi Profesi",
       image: "assets/certs/bnsp.jpg",
       link: "#"
