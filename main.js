@@ -521,14 +521,6 @@ function renderContact() {
   document.getElementById("contact-heading").textContent = c.heading;
   document.getElementById("contact-body").textContent = c.body;
 
-  // Contact CTA
-  const btn = document.getElementById("contact-cta-btn");
-  btn.textContent = c.ctaButton.label + " ";
-  btn.href = c.ctaButton.href;
-  btn.target = "_blank";
-  btn.rel = "noopener noreferrer";
-  btn.insertAdjacentHTML("beforeend", SOCIAL_ICONS.mail);
-
   // Email
   const email = document.getElementById("contact-email");
   email.textContent = c.email;
@@ -550,6 +542,79 @@ function renderContact() {
 
   // Location
   document.getElementById("contact-location").textContent = c.location;
+}
+
+/* ---------------- Contact form (EmailJS) ----------------
+   Sends the form straight to SITE_DATA.contact.email using EmailJS —
+   no backend server required. Configure serviceId/templateId/publicKey
+   in data.js (see the comment block above SITE_DATA.contact.emailjs). */
+function wireContactForm() {
+  const cfg = SITE_DATA.contact.emailjs || {};
+  const form = document.getElementById("contact-form");
+  const submitBtn = document.getElementById("cf-submit-btn");
+  const submitLabel = document.getElementById("cf-submit-label");
+  const status = document.getElementById("cf-status");
+  const isConfigured = cfg.serviceId && cfg.templateId && cfg.publicKey
+    && !String(cfg.serviceId).startsWith("YOUR_")
+    && !String(cfg.templateId).startsWith("YOUR_")
+    && !String(cfg.publicKey).startsWith("YOUR_");
+
+  function setStatus(message, kind) {
+    status.textContent = message;
+    status.classList.remove("is-success", "is-error");
+    if (kind) status.classList.add(kind === "success" ? "is-success" : "is-error");
+  }
+
+  if (typeof emailjs !== "undefined" && isConfigured) {
+    emailjs.init({ publicKey: cfg.publicKey });
+  }
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    // Honeypot: if this hidden field got filled, it was a bot — silently drop.
+    if (form.website.value.trim() !== "") {
+      form.reset();
+      return;
+    }
+
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+
+    if (!isConfigured) {
+      setStatus(
+        `Form belum tersambung ke EmailJS. Isi serviceId/templateId/publicKey di data.js, atau kirim manual ke ${SITE_DATA.contact.email}.`,
+        "error"
+      );
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitLabel.textContent = "Sending...";
+    setStatus("", null);
+
+    try {
+      await emailjs.send(cfg.serviceId, cfg.templateId, {
+        from_name: form.from_name.value.trim(),
+        from_email: form.from_email.value.trim(),
+        message: form.message.value.trim(),
+        to_email: SITE_DATA.contact.email
+      });
+      setStatus("Thanks! Your message has been sent — I'll get back to you soon.", "success");
+      form.reset();
+    } catch (err) {
+      console.error("EmailJS send failed:", err);
+      setStatus(
+        `Something went wrong sending your message. Please try again, or email me directly at ${SITE_DATA.contact.email}.`,
+        "error"
+      );
+    } finally {
+      submitBtn.disabled = false;
+      submitLabel.textContent = "Send Message";
+    }
+  });
 }
 
 /* ---------------- Footer ---------------- */
@@ -694,6 +759,7 @@ document.addEventListener("DOMContentLoaded", () => {
   renderCertGroup("certifications-grid", "certification", 3);
   renderCertGroup("honors-grid", "honor", 4);
   renderContact();
+  wireContactForm();
   renderFooter();
   wireMobileNav();
   wireScrollSpy();

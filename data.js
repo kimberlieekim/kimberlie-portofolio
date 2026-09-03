@@ -399,11 +399,6 @@ Inspired by Baby Steps to the Mic. This project is my personal interpretation of
     heading: "Let's Work Together!",
     body: "Feel free to reach out if you have any project in mind or just want to say hello.",
 
-    ctaButton: {
-      label: "Get in touch",
-      href: "mailto:kimberlieck08@gmail.com"
-    },
-
     email: "kimberlieck08@gmail.com",
 
     linkedinLabel: "Kimberlie Cindy Kolopaking",
@@ -412,7 +407,28 @@ Inspired by Baby Steps to the Mic. This project is my personal interpretation of
     githubLabel: "kimberlieekim",
     githubHref: "https://github.com/kimberlieekim",
 
-    location: "Surabaya, Indonesia"
+    location: "Surabaya, Indonesia",
+
+    /* ---- Contact form (EmailJS) ----
+       This form sends messages straight to `email` above, no backend needed.
+       Setup (free, ~5 minutes):
+       1. Sign up at https://www.emailjs.com
+       2. Email Services → Add New Service → connect your Gmail
+          (kimberlieck08@gmail.com) → copy the "Service ID" into serviceId below.
+       3. Email Templates → Create New Template. Use these variable names
+          in the template body so they match the form fields:
+            {{from_name}}   {{from_email}}   {{message}}
+          Set the template's "To email" to kimberlieck08@gmail.com.
+          Copy the "Template ID" into templateId below.
+       4. Account → General → copy your "Public Key" into publicKey below.
+       5. (Recommended) Account → Security → restrict the Public Key to
+          your own domain so nobody else can use your quota.
+       Free plan = 200 emails/month, no credit card needed. */
+    emailjs: {
+      serviceId: "service_r04d25k",     // e.g. "service_abc1234"
+      templateId: "template_thlzjgb",   // e.g. "template_xyz9876"
+      publicKey: "NgRNKh_2cOA480PUb"      // e.g. "AbCdEfGhIjKlMnOp"
+    }
   },
 
   /* ---------- Footer ---------- */

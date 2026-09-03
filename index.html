@@ -18,6 +18,9 @@
   <!-- Bootstrap (grid + utilities only, visual styling is custom) -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
+  <!-- EmailJS (sends the contact form straight to Gmail, no backend needed) -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
   <link rel="stylesheet" href="style.css">
 </head>
 
@@ -250,41 +253,75 @@
   <section class="contact-section" id="contact">
     <div class="section-inner">
       <div class="contact-card">
-        <div>
+        <div class="contact-info-col">
           <span class="eyebrow">Contact</span>
           <h3 id="contact-heading"></h3>
           <p id="contact-body"></p>
-          <a class="btn-maroon" id="contact-cta-btn" href="#"></a>
+
+          <div class="contact-list">
+            <a class="contact-item" href="#">
+              <span class="contact-icon">@</span>
+              <span>
+                <span class="label">Email</span>
+                <span class="value" id="contact-email"></span>
+              </span>
+            </a>
+            <a class="contact-item" href="#" target="_blank" rel="noopener">
+              <span class="contact-icon">in</span>
+              <span>
+                <span class="label">LinkedIn</span>
+                <span class="value" id="contact-linkedin"></span>
+              </span>
+            </a>
+            <a class="contact-item" href="#" target="_blank" rel="noopener">
+              <span class="contact-icon">&lt;/&gt;</span>
+              <span>
+                <span class="label">GitHub</span>
+                <span class="value" id="contact-github"></span>
+              </span>
+            </a>
+            <span class="contact-item">
+              <span class="contact-icon">&#128205;</span>
+              <span>
+                <span class="label">Location</span>
+                <span class="value" id="contact-location"></span>
+              </span>
+            </span>
+          </div>
         </div>
-        <div class="contact-list">
-          <a class="contact-item" href="#">
-            <span class="contact-icon">@</span>
-            <span>
-              <span class="label">Email</span>
-              <span class="value" id="contact-email"></span>
-            </span>
-          </a>
-          <a class="contact-item" href="#" target="_blank" rel="noopener">
-            <span class="contact-icon">in</span>
-            <span>
-              <span class="label">LinkedIn</span>
-              <span class="value" id="contact-linkedin"></span>
-            </span>
-          </a>
-          <a class="contact-item" href="#" target="_blank" rel="noopener">
-            <span class="contact-icon">&lt;/&gt;</span>
-            <span>
-              <span class="label">GitHub</span>
-              <span class="value" id="contact-github"></span>
-            </span>
-          </a>
-          <span class="contact-item">
-            <span class="contact-icon">&#128205;</span>
-            <span>
-              <span class="label">Location</span>
-              <span class="value" id="contact-location"></span>
-            </span>
-          </span>
+
+        <div class="contact-form-col">
+          <form id="contact-form" class="contact-form" novalidate>
+            <div class="form-row">
+              <label for="cf-name">Name</label>
+              <input type="text" id="cf-name" name="from_name" autocomplete="name" required placeholder="Your name">
+            </div>
+            <div class="form-row">
+              <label for="cf-email">Email</label>
+              <input type="email" id="cf-email" name="from_email" autocomplete="email" required
+                placeholder="you@email.com">
+            </div>
+            <div class="form-row">
+              <label for="cf-message">Message</label>
+              <textarea id="cf-message" name="message" rows="5" required
+                placeholder="Tell me about your project or just say hello..."></textarea>
+            </div>
+
+            <!-- Honeypot field: hidden from real visitors via CSS, but bots that
+                 auto-fill every field will trip it. Never set display:none on
+                 this — some bots skip hidden fields, this one just sits off-screen. -->
+            <div class="cf-honeypot-wrap" aria-hidden="true">
+              <label for="cf-website">Website</label>
+              <input type="text" id="cf-website" name="website" tabindex="-1" autocomplete="off">
+            </div>
+
+            <button type="submit" class="btn-maroon" id="cf-submit-btn">
+              <span id="cf-submit-label">Send Message</span>
+              <span aria-hidden="true">&rarr;</span>
+            </button>
+
+            <p class="cf-status" id="cf-status" role="status" aria-live="polite"></p>
+          </form>
         </div>
       </div>
     </div>
