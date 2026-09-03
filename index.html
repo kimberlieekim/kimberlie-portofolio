@@ -92,7 +92,7 @@
         <div>
           <span class="eyebrow">Projects</span>
           <h2 class="section-heading">Development Projects</h2>
-          <p class="subsection-note">Apps and tools I've built end-to-end.</p>
+          <p class="subsection-note">A collection of applications and tools built through hands-on development.</p>
         </div>
       </div>
       <hr class="heading-rule">
@@ -107,7 +107,7 @@
         <div>
           <span class="eyebrow">Projects</span>
           <h2 class="section-heading">Design Projects</h2>
-          <p class="subsection-note">UI/UX case studies and visual design work.</p>
+          <p class="subsection-note">A selection of visual and digital work across different design disciplines.</p>
         </div>
       </div>
       <hr class="heading-rule">
@@ -119,31 +119,109 @@
   <section class="about-section" id="about">
     <div class="section-inner">
       <div class="row g-5">
+
+        <!-- ABOUT -->
         <div class="col-12 col-lg-6">
           <span class="eyebrow">About Me</span>
-          <h2 class="section-heading">About Me</h2>
-          <p class="subsection-note">A little more about who I am and what I care about.</p>
+          <h2 class="section-heading">A Little About Me</h2>
+          <p class="subsection-note">
+            A glimpse into my background, interests, and creative journey.
+          </p>
           <hr class="heading-rule">
-          <div class="row align-items-center g-4">
-            <div class="col-12 col-sm-5">
+
+          <div class="about-intro">
+            <div class="about-photo-wrap">
               <img id="about-photo" src="" alt="">
             </div>
-            <div class="col-12 col-sm-7">
+
+            <div class="about-content">
               <div class="about-text" id="about-paragraphs"></div>
-              <a class="btn-outline mt-2" id="about-btn" href="#"></a>
+
+              <div class="about-interests" id="about-interests"></div>
+
+              <button type="button" class="btn-outline about-btn" id="about-btn">
+                Get to Know Me <span aria-hidden="true">→</span>
+              </button>
             </div>
           </div>
         </div>
 
+        <!-- SKILLS — JANGAN DIUBAH -->
         <div class="col-12 col-lg-6">
           <span class="eyebrow">Skills &amp; Tools</span>
           <h2 class="section-heading">Skills &amp; Tools</h2>
           <hr class="heading-rule">
           <div id="skills-groups"></div>
         </div>
+
       </div>
     </div>
   </section>
+
+  <!-- ================= ABOUT MODAL ================= -->
+  <div class="about-modal" id="about-modal">
+    <div class="about-modal-box">
+
+      <button class="about-modal-close" id="close-about-modal" aria-label="Close">
+        ✕
+      </button>
+
+      <div class="about-modal-content">
+
+        <span class="eyebrow">Get to Know Me</span>
+
+        <h3 class="about-modal-title">
+          More About Me
+        </h3>
+
+        <p class="about-modal-lead">
+          A designer who enjoys exploring the space between people, design, and technology.
+        </p>
+
+        <div class="about-detail-grid">
+
+          <div class="about-detail-card">
+            <span class="about-detail-number">01</span>
+            <div>
+              <h4>Who I Am</h4>
+              <p id="about-who"></p>
+            </div>
+          </div>
+
+          <div class="about-detail-card">
+            <span class="about-detail-number">02</span>
+            <div>
+              <h4>What I’m Interested In</h4>
+              <p id="about-interests-detail"></p>
+            </div>
+          </div>
+
+          <div class="about-detail-card">
+            <span class="about-detail-number">03</span>
+            <div>
+              <h4>How I Think</h4>
+              <p id="about-thinking"></p>
+            </div>
+          </div>
+
+          <div class="about-detail-card">
+            <span class="about-detail-number">04</span>
+            <div>
+              <h4>Always Learning</h4>
+              <p id="about-learning"></p>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="about-focus">
+          <span class="about-focus-label">Currently Exploring</span>
+          <div class="about-focus-tags" id="about-focus-tags"></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
 
   <!-- ================= EDUCATION ================= -->
   <section class="edu-certs-section" id="education">
@@ -170,7 +248,7 @@
             <div>
               <span class="eyebrow">Certifications</span>
               <h2 class="section-heading">Certifications</h2>
-              <p class="subsection-note">Formal competency certifications, e.g. BNSP.</p>
+              <p class="subsection-note">Professional certifications and credentials I’ve earned.</p>
             </div>
             <button class="cert-more-btn" data-open-modal data-category="certification">View All &rarr;</button>
           </div>
@@ -304,7 +382,7 @@
             <div class="form-row">
               <label for="cf-message">Message</label>
               <textarea id="cf-message" name="message" rows="5" required
-                placeholder="Tell me about your project or just say hello..."></textarea>
+                placeholder="Have an opportunity in mind? I'd love to hear from you..."></textarea>
             </div>
 
             <!-- Honeypot field: hidden from real visitors via CSS, but bots that

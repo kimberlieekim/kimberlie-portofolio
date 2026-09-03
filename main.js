@@ -167,17 +167,78 @@ function renderProjectGrid(containerId, category) {
 /* ---------------- About ---------------- */
 function renderAbout() {
   const a = SITE_DATA.about;
+
+  // Photo
   const img = document.getElementById("about-photo");
   img.src = a.photo;
   img.onerror = () => onImgError(img, SITE_DATA.hero.name);
 
+  // Short introduction
   const p = document.getElementById("about-paragraphs");
-  p.innerHTML = a.paragraphs.map(text => `<p>${text}</p>`).join("");
+  p.innerHTML = a.paragraphs
+    .map(text => `<p>${text}</p>`)
+    .join("");
 
+  // Interest chips
+  const interests = document.getElementById("about-interests");
+
+  interests.innerHTML = a.interests
+    .map(item => `<span class="about-interest">${item}</span>`)
+    .join("");
+
+  // Button
   const btn = document.getElementById("about-btn");
-  btn.textContent = a.resumeButton.label + " ";
-  btn.href = a.resumeButton.href;
-  btn.insertAdjacentHTML("beforeend", '<span aria-hidden="true">&rarr;</span>');
+  btn.innerHTML = `${a.resumeButton.label} <span aria-hidden="true">→</span>`;
+}
+
+/* ---------------- About Modal ---------------- */
+
+function openAboutModal() {
+  const a = SITE_DATA.about;
+  const modal = document.getElementById("about-modal");
+
+  document.getElementById("about-who").textContent = a.details.who;
+  document.getElementById("about-interests-detail").textContent = a.details.interests;
+  document.getElementById("about-thinking").textContent = a.details.thinking;
+  document.getElementById("about-learning").textContent = a.details.learning;
+
+  const tags = document.getElementById("about-focus-tags");
+
+  tags.innerHTML = a.focus
+    .map(item => `<span class="about-focus-tag">${item}</span>`)
+    .join("");
+
+  modal.classList.add("show");
+  document.body.classList.add("modal-open");
+}
+
+function wireAboutModal() {
+  const modal = document.getElementById("about-modal");
+  const btn = document.getElementById("about-btn");
+  const closeBtn = document.getElementById("close-about-modal");
+
+  if (!modal || !btn || !closeBtn) return;
+
+  btn.addEventListener("click", openAboutModal);
+
+  closeBtn.addEventListener("click", () => {
+    modal.classList.remove("show");
+    document.body.classList.remove("modal-open");
+  });
+
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) {
+      modal.classList.remove("show");
+      document.body.classList.remove("modal-open");
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && modal.classList.contains("show")) {
+      modal.classList.remove("show");
+      document.body.classList.remove("modal-open");
+    }
+  });
 }
 
 /* ---------------- Skills ---------------- */
@@ -766,6 +827,7 @@ document.addEventListener("DOMContentLoaded", () => {
   wireCertModal();
   wireCertLightbox();
   wireProjectModal();
+  wireAboutModal();
   wireScrollReveal();
   wireScrollProgress();
   wireHeroSpotlight();

@@ -42,42 +42,46 @@ const SITE_DATA = {
       year: "Mar 2025 - June 2025",
       company: "Dinas Komunikasi dan Informatika Provinsi Jawa Timur",
       role: "Back-end Developer",
-      description: "Maintained and refactored existing web applications using Laravel and PHP."
+      description: "Contributed to refactoring and optimizing the SIMA web application using Laravel and PHP, with a focus on backend architecture, debugging, and functional testing."
     },
+
     {
       category: "work",
       year: "Mar 2025 - Jul 2025",
       company: "Freelance Graphic Designer",
       role: "Social Media Content Design",
-      description: "Designed Instagram post graphics using Canva based on client-provided content."
+      description: "Designed promotional and holiday-themed Instagram content using Canva while following brand guidelines and incorporating client feedback."
     },
     {
       category: "organizational",
-      year: "June 2023 - July 2024",
-      company: "Dies Natalis Sistem Informasi 2023 UPN Veteran Jawa Timur",
+      year: "June 2023 - July 2023",
+      company: "Dies Natalis Sistem Informasi 2023 UPN “Veteran” East Java",
       role: "Member of Public Relations Division",
-      description: "Managed activity-related data and Contacted lecturers and external parties for event coordination."
+      description: "Developed event publication concepts, coordinated with lecturers and external parties, arranged room rentals, and managed event-related data and publication needs."
     },
+
     {
       category: "organizational",
-      year: "July 2023 - August 2024",
+      year: "July 2023 - August 2023",
       company: "Information System Competition UPN “Veteran” East Java",
       role: "Member of Public Relations Division",
-      description: "Make a list of needs and budget related to event publication and promotion dan Helping administration in organizing and managing documents."
+      description: "Prepared publication and promotion budgets, organized event documents, and coordinated with external parties involved in the event."
     },
+
     {
       category: "organizational",
       year: "October 2023 - January 2024",
       company: "Fasilkom Fest 2023 UPN “Veteran” East Java",
       role: "Member of E-Sport Division",
-      description: "Managed activity-related data and Contacted lecturers and external parties for event coordination."
+      description: "Served as the Master of Ceremony for the Magic Chess technical meeting, prepared the event rundown, and created a competition guidebook for participants."
     },
+
     {
       category: "organizational",
       year: "January 2024",
-      company: "SMAGA Campus Fair 2024 ",
+      company: "SMAGA Campus Fair 2024",
       role: "Member of Public Relations Division",
-      description: "Managed activity-related data and Contacted lecturers and external parties for event coordination."
+      description: "Created promotional content for Instagram, maintained communication with external stakeholders, and coordinated event activities at the school venue."
     },
 
   ],
@@ -261,11 +265,39 @@ Inspired by Baby Steps to the Mic. This project is my personal interpretation of
   /* ---------- About Me ---------- */
   about: {
     photo: "assets/profil2.png",
+
     paragraphs: [
-      "Fresh graduate of Information System from UPN Veteran East Java. I enjoy creating intuitive and visually appealing digital experiences and turning ideas into functional solutions.",
-      "I'm passionate about UI/UX Design, Mobile Development, and Front-End Development. I love learning new things and bringing value through design and technology."
+      "Hi! I’m a UI/UX Designer with a background in Information Systems, passionate about creating digital experiences that are intuitive, meaningful, and user-centered."
     ],
-    resumeButton: { label: "More About Me", href: "#contact" }
+
+    interests: [
+      "UI/UX Design",
+      "UX Research",
+      "Mobile Development",
+      "Graphic Design"
+    ],
+
+    details: {
+      who: "With a background in Information Systems, I enjoy looking at digital products from both creative and technical perspectives. I’m especially interested in how thoughtful design can make technology easier and more meaningful to use.",
+
+      interests: "UI/UX Design is my main focus, while I’m also interested in UX research, mobile development, and graphic design. Exploring different areas helps me understand products from different perspectives and continuously expand my skills.",
+
+      thinking: "I enjoy turning ideas and problems into clear, intuitive experiences. I like understanding the needs behind a product before thinking about how it should look, while keeping usability and visual clarity in mind.",
+
+      learning: "I’m naturally curious and always open to learning something new. I enjoy exploring new tools, fields, and ways of working, and I see every new challenge as an opportunity to grow as a designer."
+    },
+
+    focus: [
+      "UI/UX",
+      "UX Research",
+      "Mobile Development",
+      "Visual Design"
+    ],
+
+    resumeButton: {
+      label: "Get to Know Me",
+      href: "#"
+    }
   },
 
   /* ---------- Skills & Tools — grouped into categories, each item just needs a label ---------- */
@@ -397,7 +429,7 @@ Inspired by Baby Steps to the Mic. This project is my personal interpretation of
   /* ---------- Contact ---------- */
   contact: {
     heading: "Let's Work Together!",
-    body: "Feel free to reach out if you have any project in mind or just want to say hello.",
+    body: "Whether you have an opportunity in mind or simply want to connect, I’d love to hear from you.",
 
     email: "kimberlieck08@gmail.com",
 
