@@ -408,7 +408,7 @@ function renderCarouselFrame() {
       img.onload = () => {
         img.style.opacity = "1";
       };
-    }, 120);
+    }, 0);
   }
 
   // ---------------- CAROUSEL DOTS ----------------
