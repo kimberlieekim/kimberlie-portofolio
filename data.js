@@ -13,7 +13,7 @@ const SITE_DATA = {
   hero: {
     greeting: "Hello,",
     name: "I'm Kimberlie Cindy Kolopaking",
-    role: "UI/UX Designer & Mobile Development Enthusiast",
+    role: "UI/UX Design & Researcher | Mobile Development Enthusiast",
     watermark: "assets/bg2.svg", // big faint background text
     photo: "assets/profil.svg", // replace with your own photo, keep portrait orientation
     primaryButton: { label: "Contact Me", href: "#contact" },
@@ -197,7 +197,7 @@ Inspired by Baby Steps to the Mic. This project is my personal interpretation of
       link: "#"
     },
     {
-      title: "Poster Competition - Global Language Club UPN Veteran East Java",
+      title: "2nd Place Poster Competition - Global Language Club UPN Veteran East Java",
       category: "design",
       type: "Competition - Poster Design",
       year: "2023",
@@ -206,7 +206,7 @@ Inspired by Baby Steps to the Mic. This project is my personal interpretation of
       link: "#"
     },
     {
-      title: "Infographic Competition - SKV 2024 Universitas Brawijaya",
+      title: "1st Place Infographic Competition - SKV 2024 Universitas Brawijaya",
       category: "design",
       type: "Competition - Infographic Design",
       year: "2024",
@@ -273,14 +273,16 @@ Inspired by Baby Steps to the Mic. This project is my personal interpretation of
     interests: [
       "UI/UX Design",
       "UX Research",
+      "System Analysis",
+      "Product Analysis",
+      "Graphic Design",
       "Mobile Development",
-      "Graphic Design"
     ],
 
     details: {
       who: "With a background in Information Systems, I enjoy looking at digital products from both creative and technical perspectives. I’m especially interested in how thoughtful design can make technology easier and more meaningful to use.",
 
-      interests: "UI/UX Design is my main focus, while I’m also interested in UX research, mobile development, and graphic design. Exploring different areas helps me understand products from different perspectives and continuously expand my skills.",
+      interests: "UI/UX Design is my main focus, while I’m also interested in UX Research, System Analysis, Product Analysis, Mobile Development, and Graphic Design. Exploring different areas helps me understand products from different perspectives and continuously expand my skills.",
 
       thinking: "I enjoy turning ideas and problems into clear, intuitive experiences. I like understanding the needs behind a product before thinking about how it should look, while keeping usability and visual clarity in mind.",
 
@@ -290,8 +292,10 @@ Inspired by Baby Steps to the Mic. This project is my personal interpretation of
     focus: [
       "UI/UX",
       "UX Research",
+      "System Analysis",
+      "Product Analysis",
+      "Visual Design",
       "Mobile Development",
-      "Visual Design"
     ],
 
     resumeButton: {
@@ -304,7 +308,7 @@ Inspired by Baby Steps to the Mic. This project is my personal interpretation of
   skills: [
     {
       group: "Design",
-      items: ["Figma", "Canva"]
+      items: ["Figma", "Canva", "Adobe Ilustrator (Basic)"]
     },
     {
       group: "Development",
@@ -328,7 +332,7 @@ Inspired by Baby Steps to the Mic. This project is my personal interpretation of
         "StarUML",
         "Bizagi",
         "Microsoft Visio",
-        "draw.io",
+        "Draw.io",
         "Microsoft Excel"
       ]
     }
