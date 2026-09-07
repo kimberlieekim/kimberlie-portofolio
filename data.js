@@ -19,7 +19,7 @@ const SITE_DATA = {
     primaryButton: { label: "Contact Me", href: "#contact" },
     secondaryButton: { label: "View Projects", href: "#projects" },
     tertiaryButton: { label: "Portfolio", href: "https://bit.ly/KimberliesPortfolio" },
-    cvFile: "assets/CV-Kimberlie.pdf" // used by the "Download CV" button in the navbar
+    cvFile: "assets/CV-Kimberlie_UIUX.pdf" // used by the "Download CV" button in the navbar
   },
 
   /* ---------- Nav links: label must match a section id below ---------- */
