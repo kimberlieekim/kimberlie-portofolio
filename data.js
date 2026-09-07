@@ -346,6 +346,8 @@ Inspired by Baby Steps to the Mic. This project is my personal interpretation of
     period: "2022 \u2013 2026",
     gpa: "GPA: 3.77 / 4.00"
   },
+  
+  
 
   /* ---------- Certifications — formal / competency certifications (e.g. BNSP).
      Add yours here as you earn them; the section will show a friendly empty
@@ -361,6 +363,12 @@ Inspired by Baby Steps to the Mic. This project is my personal interpretation of
       title: "English Proficiency Test",
       issuer: "UPN Veteran East Java",
       image: "assets/certs/ept.jpg",
+      link: "#"
+    },
+    {
+      title: "Certificate of Completion - Data Analytics and Gen AI - Score: 96 [A]",
+      issuer: "RevoU Tech Academy",
+      image: "assets/certs/revou.jpg",
       link: "#"
     }
   ],
