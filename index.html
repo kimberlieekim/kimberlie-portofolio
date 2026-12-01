@@ -37,7 +37,8 @@
         <ul class="nav-links" id="nav-links"></ul>
       </nav>
       <div class="d-flex align-items-center gap-3">
-        <a class="btn-maroon nav-cta" id="cv-download" href="#" download>Download CV &darr;</a>
+        <button type="button" class="btn-maroon nav-cta" id="cv-download" aria-haspopup="dialog"
+          aria-controls="cv-modal">Download CV &darr;</button>
         <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">
           <span></span><span></span><span></span>
         </button>
@@ -274,6 +275,20 @@
       <div class="cert-grid" id="honors-grid"></div>
     </div>
   </section>
+
+  <!-- ================= CV DOWNLOAD MODAL ================= -->
+  <div class="cv-modal" id="cv-modal" aria-hidden="true">
+    <div class="cv-modal-box" role="dialog" aria-modal="true" aria-labelledby="cv-modal-title" tabindex="-1">
+      <div class="cv-modal-header">
+        <div>
+          <span class="eyebrow">Curriculum Vitae</span>
+          <h3 id="cv-modal-title">Choose a CV</h3>
+        </div>
+        <button type="button" class="cv-modal-close" id="close-cv-modal" aria-label="Close CV choices">&times;</button>
+      </div>
+      <div class="cv-options" id="cv-options"></div>
+    </div>
+  </div>
 
   <!-- ================= CERT / HONORS MODAL ================= -->
   <div class="cert-modal" id="cert-modal">

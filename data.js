@@ -19,7 +19,12 @@ const SITE_DATA = {
     primaryButton: { label: "Contact Me", href: "#contact" },
     secondaryButton: { label: "View Projects", href: "#projects" },
     tertiaryButton: { label: "Portfolio", href: "https://bit.ly/KimberliesPortfolio" },
-    cvFile: "assets/CV-Kimberlie_UIUX.pdf" // used by the "Download CV" button in the navbar
+    cvOptions: [
+      { label: "UI/UX", file: "assets/CV-Kimberlie_UIUX.pdf" },
+      { label: "Mobile", file: "assets/CV-Kimberlie_Mobile.pdf" },
+      { label: "UX Research", file: "assets/CV-Kimberlie_UXResearch.pdf" },
+      { label: "Product Analyst", file: "assets/CV-Kimberlie_ProductAnalyst.pdf" }
+    ] // Add or remove options here; each file path should point to a PDF in assets.
   },
 
   /* ---------- Nav links: label must match a section id below ---------- */
@@ -39,6 +44,14 @@ const SITE_DATA = {
   experience: [
     {
       category: "work",
+      year: "Sep 2026 - Present",
+      company: "PT Midi Utama Indonesia Tbk (Alfamidi)",
+      role: "Product Development Analyst Intern",
+      description: "Built an internal dashboard to streamline data recapitulation and reporting for the Product Analyst team, making product requirement tracking faster and more organized."
+    },
+
+    {
+      category: "work",
       year: "Mar 2025 - June 2025",
       company: "Dinas Komunikasi dan Informatika Provinsi Jawa Timur",
       role: "Back-end Developer",
@@ -52,20 +65,13 @@ const SITE_DATA = {
       role: "Social Media Content Design",
       description: "Designed promotional and holiday-themed Instagram content using Canva while following brand guidelines and incorporating client feedback."
     },
+    
     {
       category: "organizational",
-      year: "June 2023 - July 2023",
-      company: "Dies Natalis Sistem Informasi 2023 UPN “Veteran” East Java",
+      year: "January 2024",
+      company: "SMAGA Campus Fair 2024",
       role: "Member of Public Relations Division",
-      description: "Developed event publication concepts, coordinated with lecturers and external parties, arranged room rentals, and managed event-related data and publication needs."
-    },
-
-    {
-      category: "organizational",
-      year: "July 2023 - August 2023",
-      company: "Information System Competition UPN “Veteran” East Java",
-      role: "Member of Public Relations Division",
-      description: "Prepared publication and promotion budgets, organized event documents, and coordinated with external parties involved in the event."
+      description: "Created promotional content for Instagram, maintained communication with external stakeholders, and coordinated event activities at the school venue."
     },
 
     {
@@ -78,10 +84,18 @@ const SITE_DATA = {
 
     {
       category: "organizational",
-      year: "January 2024",
-      company: "SMAGA Campus Fair 2024",
+      year: "July 2023 - August 2023",
+      company: "Information System Competition UPN “Veteran” East Java",
       role: "Member of Public Relations Division",
-      description: "Created promotional content for Instagram, maintained communication with external stakeholders, and coordinated event activities at the school venue."
+      description: "Prepared publication and promotion budgets, organized event documents, and coordinated with external parties involved in the event."
+    },
+
+    {
+      category: "organizational",
+      year: "June 2023 - July 2023",
+      company: "Dies Natalis Sistem Informasi 2023 UPN “Veteran” East Java",
+      role: "Member of Public Relations Division",
+      description: "Developed event publication concepts, coordinated with lecturers and external parties, arranged room rentals, and managed event-related data and publication needs."
     },
 
   ],
@@ -94,6 +108,34 @@ const SITE_DATA = {
      caption: free text shown next to the carousel in the pop-out. Add your own
               write-up here (what it is, your role, tools used, outcome, etc). */
   projects: [
+    {
+      title: "Knowit Game App",
+      category: "development",
+      type: "Mobile Application - Personal Project",
+      year: "2026 - Present",
+      images: ["assets/dev-projects/knowit.svg"],
+      caption: `🔜 Coming Soon`,
+      links: [
+        {
+          label: "View GitHub",
+          href: "https://github.com/kimberlieekim/"
+        }
+      ]
+    },
+    {
+      title: "Sertifikasi Halal Website",
+      category: "development",
+      type: "Website - PT Midi Utama Indonesia Tbk (Alfamidi) Internship Project",
+      year: "2026 - Present",
+      images: ["assets/dev-projects/sertifikasihalal.svg"],
+      caption: `🔜 Coming Soon`,
+      links: [
+        {
+          label: "View GitHub",
+          href: "https://github.com/kimberlieekim/"
+        }
+      ]
+    },
     {
       title: "Impromptu Speaking App",
       category: "development",
@@ -187,6 +229,7 @@ Inspired by Baby Steps to the Mic. This project is my personal interpretation of
         }
       ]
     },
+    
     {
       title: "Graphic Design - Social Media Post",
       category: "design",

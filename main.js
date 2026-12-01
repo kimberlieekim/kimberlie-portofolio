@@ -52,8 +52,71 @@ function renderNav() {
   list.innerHTML = SITE_DATA.nav.map(n =>
     `<li class="nav-item"><a class="nav-link" href="${n.href}">${n.label}</a></li>`
   ).join("");
-  const cv = document.getElementById("cv-download");
-  cv.href = SITE_DATA.hero.cvFile;
+}
+
+/* ---------------- CV download choices ---------------- */
+function wireCvModal() {
+  const modal = document.getElementById("cv-modal");
+  const dialog = modal.querySelector('[role="dialog"]');
+  const openButton = document.getElementById("cv-download");
+  const closeButton = document.getElementById("close-cv-modal");
+  const options = document.getElementById("cv-options");
+
+  const close = () => {
+    modal.classList.remove("show");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("modal-open");
+    openButton.focus();
+  };
+
+  openButton.addEventListener("click", () => {
+    options.replaceChildren();
+    SITE_DATA.hero.cvOptions.forEach(option => {
+      const link = document.createElement("a");
+      link.className = "cv-option";
+      link.href = option.file;
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.download = "";
+
+      const label = document.createElement("span");
+      label.textContent = option.label;
+      const action = document.createElement("span");
+      action.className = "cv-option-action";
+      action.textContent = "Download PDF \u2192";
+
+      link.append(label, action);
+      options.appendChild(link);
+    });
+
+    modal.classList.add("show");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("modal-open");
+    closeButton.focus();
+  });
+
+  closeButton.addEventListener("click", close);
+  modal.addEventListener("click", event => {
+    if (event.target === modal) close();
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && modal.classList.contains("show")) close();
+  });
+
+  dialog.addEventListener("keydown", event => {
+    if (event.key !== "Tab") return;
+    const focusable = dialog.querySelectorAll("a[href], button:not([disabled])");
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
 }
 
 /* ---------------- Hero ---------------- */
@@ -824,6 +887,7 @@ document.addEventListener("DOMContentLoaded", () => {
   renderFooter();
   wireMobileNav();
   wireScrollSpy();
+  wireCvModal();
   wireCertModal();
   wireCertLightbox();
   wireProjectModal();
