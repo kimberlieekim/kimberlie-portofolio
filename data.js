@@ -15,7 +15,7 @@ const SITE_DATA = {
     name: "I'm Kimberlie Cindy Kolopaking",
     role: "UI/UX Design & Researcher | Mobile Development Enthusiast",
     watermark: "assets/bg2.svg", // big faint background text
-    photo: "assets/profil.svg", // replace with your own photo, keep portrait orientation
+    photo: "assets/profil3.svg", // replace with your own photo, keep portrait orientation
     primaryButton: { label: "Contact Me", href: "#contact" },
     secondaryButton: { label: "View Projects", href: "#projects" },
     tertiaryButton: { label: "Portfolio", href: "https://bit.ly/KimberliesPortfolio" },

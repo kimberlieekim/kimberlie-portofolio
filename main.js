@@ -126,7 +126,11 @@ function renderHero() {
   document.getElementById("hero-name").textContent = h.name;
   document.getElementById("hero-role").textContent = h.role;
   const watermark = document.getElementById("hero-watermark");
-  watermark.src = h.watermark;
+  watermark.dataset.lightSrc = h.watermark;
+  watermark.dataset.darkSrc = "assets/bg3.svg";
+  watermark.src = document.documentElement.dataset.theme === "dark"
+    ? watermark.dataset.darkSrc
+    : watermark.dataset.lightSrc;
 
   const primary = document.getElementById("hero-primary-btn");
   primary.textContent = h.primaryButton.label + " ";
@@ -146,7 +150,9 @@ function renderHero() {
   tertiary.insertAdjacentHTML("beforeend", '<span aria-hidden="true">&rarr;</span>');
 
   const img = document.getElementById("hero-photo");
-  img.src = h.photo;
+  img.dataset.lightSrc = h.photo;
+  img.dataset.darkSrc = "assets/profil4.svg";
+  img.src = document.documentElement.dataset.theme === "dark" ? img.dataset.darkSrc : img.dataset.lightSrc;
   img.alt = h.name;
   img.onerror = () => onImgError(img, h.name);
 }
@@ -772,6 +778,79 @@ function renderFooter() {
   document.getElementById("footer-copyright").textContent = f.copyright;
 }
 
+/* ---------------- Theme toggle ---------------- */
+function wireThemeToggle() {
+  const toggle = document.getElementById("theme-toggle");
+  const root = document.documentElement;
+  let activeTransition = null;
+
+  const updateToggle = theme => {
+    const nextTheme = theme === "dark" ? "light" : "dark";
+    toggle.setAttribute("aria-pressed", String(theme === "dark"));
+    toggle.setAttribute("aria-label", `Switch to ${nextTheme} mode`);
+    toggle.setAttribute("title", `Switch to ${nextTheme} mode`);
+
+    const heroPhoto = document.getElementById("hero-photo");
+    if (heroPhoto && heroPhoto.dataset.lightSrc && heroPhoto.dataset.darkSrc) {
+      heroPhoto.src = theme === "dark" ? heroPhoto.dataset.darkSrc : heroPhoto.dataset.lightSrc;
+    }
+
+    const heroWatermark = document.getElementById("hero-watermark");
+    if (heroWatermark && heroWatermark.dataset.lightSrc && heroWatermark.dataset.darkSrc) {
+      heroWatermark.src = theme === "dark"
+        ? heroWatermark.dataset.darkSrc
+        : heroWatermark.dataset.lightSrc;
+    }
+  };
+
+  const initialTheme = root.dataset.theme || "light";
+  root.dataset.theme = initialTheme;
+  updateToggle(initialTheme);
+
+  toggle.addEventListener("click", () => {
+    const theme = root.dataset.theme === "dark" ? "light" : "dark";
+    const applyTheme = () => {
+      root.dataset.theme = theme;
+      updateToggle(theme);
+
+      try {
+        localStorage.setItem("kck-theme", theme);
+      } catch (error) {
+        console.warn("Unable to save the theme preference.", error);
+      }
+    };
+
+    if (activeTransition) {
+      const transition = activeTransition;
+      activeTransition = null;
+      transition.skipTransition();
+      applyTheme();
+      return;
+    }
+
+    const canAnimateTransition =
+      typeof document.startViewTransition === "function" &&
+      document.visibilityState === "visible" &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (!canAnimateTransition) {
+      applyTheme();
+      return;
+    }
+
+    const transition = document.startViewTransition(applyTheme);
+    activeTransition = transition;
+    transition.finished.then(
+      () => {
+        if (activeTransition === transition) activeTransition = null;
+      },
+      () => {
+        if (activeTransition === transition) activeTransition = null;
+      }
+    );
+  });
+}
+
 /* ---------------- Mobile nav toggle ---------------- */
 function wireMobileNav() {
   const toggle = document.getElementById("nav-toggle");
@@ -885,6 +964,7 @@ document.addEventListener("DOMContentLoaded", () => {
   renderContact();
   wireContactForm();
   renderFooter();
+  wireThemeToggle();
   wireMobileNav();
   wireScrollSpy();
   wireCvModal();
