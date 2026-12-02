@@ -239,7 +239,11 @@ function renderAbout() {
 
   // Photo
   const img = document.getElementById("about-photo");
-  img.src = a.photo;
+  img.dataset.lightSrc = a.photo;
+  img.dataset.darkSrc = a.darkPhoto || a.photo;
+  img.src = document.documentElement.dataset.theme === "dark"
+    ? img.dataset.darkSrc
+    : img.dataset.lightSrc;
   img.onerror = () => onImgError(img, SITE_DATA.hero.name);
 
   // Short introduction
@@ -793,6 +797,11 @@ function wireThemeToggle() {
     const heroPhoto = document.getElementById("hero-photo");
     if (heroPhoto && heroPhoto.dataset.lightSrc && heroPhoto.dataset.darkSrc) {
       heroPhoto.src = theme === "dark" ? heroPhoto.dataset.darkSrc : heroPhoto.dataset.lightSrc;
+    }
+
+    const aboutPhoto = document.getElementById("about-photo");
+    if (aboutPhoto && aboutPhoto.dataset.lightSrc && aboutPhoto.dataset.darkSrc) {
+      aboutPhoto.src = theme === "dark" ? aboutPhoto.dataset.darkSrc : aboutPhoto.dataset.lightSrc;
     }
 
     const heroWatermark = document.getElementById("hero-watermark");

@@ -2442,6 +2442,7 @@ textarea {
 
 #about-photo {
   transition: transform 0.35s ease;
+  view-transition-name: about-photo;
 }
 
 .about-photo-wrap:hover #about-photo {
@@ -2590,18 +2591,21 @@ a.contact-item:hover .contact-icon {
 
 ::view-transition-group(root),
 ::view-transition-group(profile-photo),
+::view-transition-group(about-photo),
 ::view-transition-group(hero-watermark) {
   animation-duration: 0.48s;
 }
 
 ::view-transition-old(root),
 ::view-transition-old(profile-photo),
+::view-transition-old(about-photo),
 ::view-transition-old(hero-watermark) {
   animation: theme-fade-out 0.2s ease both;
 }
 
 ::view-transition-new(root),
 ::view-transition-new(profile-photo),
+::view-transition-new(about-photo),
 ::view-transition-new(hero-watermark) {
   animation: theme-fade-in 0.48s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
@@ -2625,12 +2629,15 @@ a.contact-item:hover .contact-icon {
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(root),
   ::view-transition-group(profile-photo),
+  ::view-transition-group(about-photo),
   ::view-transition-group(hero-watermark),
   ::view-transition-old(root),
   ::view-transition-old(profile-photo),
+  ::view-transition-old(about-photo),
   ::view-transition-old(hero-watermark),
   ::view-transition-new(root),
   ::view-transition-new(profile-photo),
+  ::view-transition-new(about-photo),
   ::view-transition-new(hero-watermark) {
     animation-duration: 0.001ms !important;
   }

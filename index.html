@@ -11,11 +11,10 @@
   <script>
     try {
       const savedTheme = localStorage.getItem("kck-theme");
-      const systemPrefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
       document.documentElement.dataset.theme =
         savedTheme === "light" || savedTheme === "dark"
           ? savedTheme
-          : systemPrefersDark ? "dark" : "light";
+          : "light";
     } catch (error) {
       console.warn("Unable to load the saved theme preference.", error);
     }

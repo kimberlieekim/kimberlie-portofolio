@@ -307,7 +307,8 @@ Inspired by Baby Steps to the Mic. This project is my personal interpretation of
 
   /* ---------- About Me ---------- */
   about: {
-    photo: "assets/profil2.png",
+    photo: "assets/profil6.svg",
+    darkPhoto: "assets/profil5.svg",
 
     paragraphs: [
       "Hi! I’m a UI/UX Designer with a background in Information Systems, passionate about creating digital experiences that are intuitive, meaningful, and user-centered."
